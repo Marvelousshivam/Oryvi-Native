@@ -67,3 +67,5 @@ Times are Indian time. Only what was really measured.
 | 10:10 | Shivam built the signed beta2 | 3 MB, no internet permission, all 7 language files inside | First build since the helpers moved to `tools/` |
 | 10:11 to 10:21 | The signed beta2 on the Galaxy A51 | **18 of 18 passed**, 60 random taps, no crash or freeze | Installed over beta1. Fingerprint, Drive, recovery key, reminders and the widget still need trying by hand |
 | 10:12 to 10:28 | Website | A front page and four reading pages in `website/` | Checked in Chrome's engine only |
+| About 10:41 | **First public release, 2.0.0-beta2** | On GitHub as a pre-release. The downloaded app is the same file that was tested | Archived on Zenodo as `10.5281/zenodo.25589421` |
+| About 10:51 | oryvi.space pointed at the new website | The addresses are right in public DNS | The HTTPS certificate was still being made at 10:58 |

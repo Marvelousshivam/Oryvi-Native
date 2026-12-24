@@ -6,6 +6,8 @@
 
 **[Website](https://oryvi.space/)** · **[Download the beta](https://github.com/Marvelousshivam/Oryvi-Native/releases)** · **[The research](https://oryvi.space/research.html)**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25589421.svg)](https://doi.org/10.5281/zenodo.25589421)
+
 Most trackers give you one date. Oryvi gives you a range, with the chance for each day, because cycles vary and one date hides that. There is no account, no ads and no internet permission.
 
 <p align="center">
@@ -77,6 +79,12 @@ Android 8 or later. Everything else, including the Windows helpers and release b
 - **Found a problem?** Open an issue, with made-up dates and never your own.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has the few rules that don't bend.
+
+## Citing it
+
+Raj, S. (2026). *Oryvi: an offline period tracker that shows honest ranges* (2.0.0-beta2). Zenodo. https://doi.org/10.5281/zenodo.25589421
+
+To cite every version at once, use https://doi.org/10.5281/zenodo.25589420. It always opens the newest.
 
 ## Licence
 

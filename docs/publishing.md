@@ -75,7 +75,7 @@ Zenodo keeps a copy of each release and gives it a DOI.
 
 - [ ] The date in `CHANGELOG.md` is filled in
 - [ ] A GitHub release marked "pre-release", with the `.apk`, its `.sha256`, the report as a PDF, and the notes from `CHANGELOG.md`
-- [ ] The DOI from Zenodo added to `README.md` and `CITATION.cff`
+- [ ] The new version's DOI from Zenodo put in `README.md`, `CITATION.cff` and `tools/site/research.html`. The DOI for every version, `10.5281/zenodo.25589420`, stays the same
 
 ## Before the full release, not the beta
 

@@ -8,6 +8,14 @@ authors:
 version: 2.0.0-beta2
 date-released: "2026-12-24"
 url: "https://oryvi.space/"
+doi: 10.5281/zenodo.25589420
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25589420
+    description: Every version. Always opens the newest
+  - type: doi
+    value: 10.5281/zenodo.25589421
+    description: Version 2.0.0-beta2
 repository-code: "https://github.com/Marvelousshivam/Oryvi-Native"
 license: GPL-3.0-only
 abstract: >-

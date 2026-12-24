@@ -262,7 +262,7 @@ The next step is an untouched test of the current version. We have frozen versio
 
 **Competing interests.** The author makes the app that was tested.
 
-**Data and code.** The study code, the plan with its dated additions, and the full result tables are released under GPL-3.0 with the app at [github.com/Marvelousshivam/Oryvi-Native](https://github.com/Marvelousshivam/Oryvi-Native/tree/engine-3). The version described here is tagged engine-3. The simulated data can be remade from the code. The real dataset is available from its publisher \[5\]. Its licence, CC BY-NC-ND 4.0, doesn’t allow sharing changed copies, so ours isn’t included.
+**Data and code.** The study code, the plan with its dated additions, and the full result tables are released under GPL-3.0 with the app at [github.com/Marvelousshivam/Oryvi-Native](https://github.com/Marvelousshivam/Oryvi-Native/tree/engine-3). The version described here is tagged engine-3. The same prediction code is archived with the first beta at [doi:10.5281/zenodo.25589421](https://doi.org/10.5281/zenodo.25589421). The simulated data can be remade from the code. The real dataset is available from its publisher \[5\]. Its licence, CC BY-NC-ND 4.0, doesn’t allow sharing changed copies, so ours isn’t included.
 
 ## References
 
