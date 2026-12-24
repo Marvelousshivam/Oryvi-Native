@@ -1,0 +1,6 @@
+# Column names for the mcPHASES test, filled in after access is given and before the test runs. See plan-mcphases.md.
+# Leave a line empty if there is no such column.
+people_file=
+birth_year=
+regular=
+irregular_value=

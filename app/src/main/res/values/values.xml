@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Oryvi</string>
+    <color name="pond">#1B1230</color>
+    <color name="window">#F3EEF8</color>
+    <style name="Theme.Oryvi" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+    </style>
+</resources>

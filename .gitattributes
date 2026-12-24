@@ -1,0 +1,15 @@
+# The same line endings everywhere, so fingerprints in research/frozen-v3.txt match on every computer.
+* text=auto eol=lf
+*.bat text eol=crlf
+gradlew text eol=lf
+
+*.png binary
+*.jpg binary
+*.jar binary
+*.jks binary
+*.ttf binary
+*.pdf binary
+
+# Keeps GitHub's language bar about the code.
+docs/preview.html linguist-documentation
+docs/** linguist-documentation

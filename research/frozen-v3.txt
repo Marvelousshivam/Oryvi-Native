@@ -1,0 +1,9 @@
+# SHA-256 of each file, with Windows line endings counted as plain ones. Made 24 December 2026.
+# The test checks these before it runs. plan-mcphases.md may gain dated changes: then this list is made again and both are committed.
+20edd8f5806a79ceb138d4e8b95da2eed5cf5155afa9408b04db7171e6d7eba1  core/src/main/kotlin/space/oryvi/core/Prediction.kt
+281fc4606e1c3e0c78a5fb28229def7923ad23906438c61e9da888bd50acb5bb  core/src/main/kotlin/space/oryvi/core/CycleEngine.kt
+fee9ca490e929841d3b1acb7d6480aa43c8e68ff20f5592b899782e0661a4e54  core/src/main/kotlin/space/oryvi/core/Model.kt
+4474a4800cf3b288b4506e1dd3a1655601754683491e3b5c36105d4beba0f91e  core/src/main/kotlin/space/oryvi/core/Signs.kt
+ca94617599321d29e99f48564f390679dc1e31246466c59450e852f2c3655b22  core/src/main/kotlin/space/oryvi/core/History.kt
+9b155dd204a80cefec7cd9f29926166c5b738208bbe5b9b369eabf1121148ee3  core/src/test/kotlin/space/oryvi/core/OutsideTest.kt
+b75a9f5aab35aae6baf535a1ef2a0f1b2507f0343edf11cb43a84a0064185eca  research/plan-mcphases.md

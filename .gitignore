@@ -1,0 +1,62 @@
+# ---------- Never publish: people's data ----------
+# The Marquette cycles (their licence forbids sharing changed copies) and the simulated data, which the scripts can make again.
+/research/real/
+/research/data/
+# The mcPHASES data must never be in this folder at all. These lines are a second guard.
+/research/outside/
+hormones_and_selfreport.csv
+*.sav
+# Oryvi backups and exports, in case someone tests with their own.
+*.oryvi
+oryvi-logs*.csv
+
+# ---------- Never publish: keys and secrets ----------
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+.env
+.env.*
+*adminsdk*.json
+google-services.json
+# This one key is public on purpose. It only signs test builds.
+!/app/debug.jks
+
+# ---------- Notes that are only for the maker ----------
+/private/
+
+# ---------- Made by the build ----------
+.gradle/
+.kotlin/
+build/
+/release/
+*.apk
+*.aab
+*.ap_
+*.dex
+mapping.txt
+# Logs, phone pictures and results from the laptop's builder.
+/.sync/
+
+# ---------- This computer only ----------
+local.properties
+.idea/
+*.iml
+.vscode/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ---------- Python ----------
+__pycache__/
+*.pyc
+.venv/
+
+# ---------- Systems ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*~

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use Oryvi or its study, please cite it like this.
+title: "Oryvi: an offline period tracker that shows honest ranges"
+type: software
+authors:
+  - given-names: Shivam
+    family-names: Raj
+version: 2.0.0-beta2
+repository-code: "https://github.com/Marvelousshivam/Oryvi-Native"
+license: GPL-3.0-only
+abstract: >-
+  A period tracker for Android with no account and no internet permission. It predicts the next period as a range
+  with a chance for each day. The repository holds the app, the prediction method, and the study that tests it on
+  simulated people and on 159 real women.
+keywords:
+  - menstrual cycle
+  - prediction interval
+  - PMOS
+  - PCOS
+  - privacy
+  - Android

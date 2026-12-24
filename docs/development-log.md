@@ -1,0 +1,66 @@
+# Development log
+
+## The night of 23 to 24 December 2026
+
+Times are Indian time. Only what was really measured.
+
+| Time | What | Result | What changed |
+|---|---|---|---|
+| 00:00 | Builder tested the evening's build on the Galaxy A51 (Android 17), 47 tests | 46 passed. Maths for 318 logged days: 8.2 ms | |
+| 00:08 | Random taps, 1 run | Stopped: a tap opened something outside the app | Buttons that leave the app are now avoided, in all 7 languages |
+| 00:08 | Smoothness | Turning the pond 58.0 frames a second, 3.4% stutters. Scrolling 56.9, 5.1% | The pond now rests while scrolling or out of sight. Not yet measured |
+| 00:10 | Looked through the pictures | German "Schmierblutung" broke in the wrong place. German and Spanish leaflets ran to a second page | Both changed, to be checked on the next run |
+| 00:15 | Imports | Clue and Flo layouts taken from Mensinator's importers, drip's from its column names | Own readers for all three, and zip files. 5 new tests with made-up files. **Not yet tried on a real export** |
+| 00:20 | Research paper | First draft in `research/paper.md`, from the results files | |
+| 00:23 | Full phone run after the changes | **47 of 47 passed**, random taps included | |
+| 00:23 | Smoothness | Turning the pond 58.8 frames a second, 1.7% stutters (aim: under 3%). Scrolling 56.8, 4.9% | The scrolling figure also counted the pauses between swipes. The test now counts only while a finger moves |
+| 00:23 | Leaflets | 89 of 98 fit one page (14 pages in 7 languages). The PMOS page needs two in every language, "late" in German and Spanish | |
+| 00:12 and 00:26 | Simulation rounds 1 and 2, 7 kinds of made-up people, 200 each per round | Period inside the range: ordinary 89.3% and 87.9%, forgetful 88.9% and 88.9%, drifting 75.2% and 76.2%, disrupted 81.0% and 80.6%, irregular 74.1% and 76.0%, irregular but not saying so 72.3% and 71.9%, birth control 98.8% and 98.8%. Both finished without a crash | Aim is 80%. Drifting and irregular people fall short: looked at in part 2 |
+| 00:36 | Full phone run, scrolling measured only while a finger moves, pond drawing ahead of time | **47 of 47 passed.** Turning the pond 59.1 frames a second, 1.7% stutters, worst gap 33 ms. Scrolling 58.4, 1.8%, worst gap 33 ms. Maths 8.2 ms | Both under the 3% aim. The scrolling figure can't be compared directly with the earlier ones, because the way of measuring changed |
+| 00:37 | End of part 1 | Simulation round 3 running | |
+| 00:45 | Shivam noticed that the phone always showed the same history | He was right: the phone tests used a few fixed, made-up histories, and random taps always began at the welcome screen | Every phone run now meets different people: 2 or more real women from the study data (laptop only, never in the project's public files) and made-up ones of 8 kinds. Checked off the phone: 134 real women read exactly as recorded, 3,000 made-up people without a crash. Run on the phone at 01:01, see below |
+| 01:01 | Full phone run | **48 of 48 passed**, with 2 real women and 2 made-up people, then 250 random taps starting as someone with PMOS | |
+| 01:05 | Shivam asked why the phone kept looping | Each sync gave every file a new time, so even a change to this log set off the full 9-minute walk again. Laptop rounds 1 to 3 ran, but the phone never reached its own random rounds | Only changed files are synced now. Phone tests skip the walk unless a screen changes, and a new test lives through real women's cycles in the app, period by period. Checked off the phone first: 1,266 real cycle starts, every length right, 1,128 (89%) inside the range |
+| 01:10 | First run with real cycles on the phone | 3 of 3 tests passed in 4 min 16 s. 3 real women, 26 periods logged by tapping in the app: every new cycle started correctly, 24 of 26 periods came inside the range given on day 8 | Now part of every night round, with 3 women drawn afresh each time. Too few to say anything about accuracy |
+| 01:26 | **Part 2.** New failures in rounds 4 to 8 | None: 5 laptop rounds and 4 phone rounds, all clean | |
+| 01:30 | Why drifting and irregular people fall short | In 3 to 4% of cycles the simulation fed the app random "ovulation tests", which misled it. The rest is real: the app followed changes too slowly and trusted doubtful gaps too much | The simulated tests are now mostly realistic, so later rounds can't be compared exactly with rounds 1 to 9 |
+| 01:36 | New prediction maths, first part (engine 3) | On fresh simulated people, better in 10 of 11 groups and level in the other. Real women unchanged (89% inside) | Adopted. Another version scored better overall but hurt irregular beginners, so it was dropped |
+| 01:41 | Do the chances on the home screen come true? | Real women: said 10, 15, 21, 28 in 100, happened 10, 19, 20, 32 | `research/chances.md`. Too confident for irregular people who skip setup |
+| 01:45 | False patterns from random symptoms (people with 8 or more cycles) | 5.9% → 3.2%, while real ones found rose from 88.6% to 91.2% | Looks at 9 cycles instead of 6. A stricter luck test was tried and dropped: it hid too many real patterns |
+| 01:50 | Checked against published guidance | Under 8 periods a year counts as irregular for adults. Ours spoke up only below 4 | Changed. `plan.md` has the source |
+| 01:56 | Full phone run with the first part | **49 of 49 passed.** Maths 10.8 ms (was 8.2). Pond 1.4% stutters, scrolling 1.8% | |
+| 02:00 | Doubtful gaps count for less, instead of all or nothing | Real women with 1 in 5 periods hidden: average miss 2.52 → 2.37 days, range 11.5 → 10.4 | Adopted. Costs 0.2% in score for PMOS when the app isn't told |
+| 02:05 | Same 1,400 messy lives, before and after tonight | Forgetful people: miss 2.97 → 2.51 days, range 13.8 → 11.0. Every group's miss is lower or level. Share inside the range moved by less than 1.5 points, mostly down | **Irregular people who skip setup are still only at 71%** |
+| 03:00 | **Part 3.** Rounds 10 to 16 | All clean: 7 laptop rounds and 6 phone rounds | |
+| 03:02 | Research: 2 issue lists tried, 2 papers read, 4 searches | Ranked in `plan.md`. Mensinator's own list couldn't be opened, only its search summary | |
+| 03:09 | Kinder words for cycles that vary, and "How regular are you?" at the start | 3 of 3 phone tests passed | Asking later in life was simulated first and dropped |
+| 03:14 | "Show on the calendar" | Phone test passed | |
+| 03:19 | "Tell someone" | Phone test passed. It stops before Android's share sheet, so the last step hasn't been tried | |
+| 03:24 | Reminder before usual symptoms | First version warned at random (72% to 100% of cycles). Rebuilt on the stricter patterns: 2% to 8% | A real notification hasn't been seen on the phone |
+| 03:42 | Full phone run with all four | **54 of 54 passed.** Pond 1.7% stutters, scrolling 2.4%, maths 10.5 ms. 31 real periods logged, 27 inside the range | |
+| 04:00 to 05:15 | **Rounds 22 to 24** | Rounds 22 and 23 clean. In round 24 the phone dropped off Wi-Fi during a test at about 04:02. Gradle kept waiting for it, so nothing ran after that | The builder now gives up on a phone test after 15 minutes (25 for the full walk). This only works once its window has been closed and opened again |
+| 05:15 | **Part 4.** Can the app be built without the laptop's builder? | No. Android's tools can't be downloaded here or in the laptop's Linux side | Only work that can be checked without a phone was done |
+| 05:19 | Portuguese (Brazil), the eighth language | All 721 texts. Core tests: 129 of 129, including that numbers, doses and blanks match the English | **The app hasn't been built or seen on a phone with it.** No Portuguese speaker has read it |
+| 05:21 | Every figure in the paper draft compared with the result files | All match. One sentence quoted two sources as if they agreed on how much cycles vary without PMOS (4 to 5 days, and 6 to 7). It now says which is which | References 2 and 4 have full citations. **For the doctor's review:** the PMOS page's "6 to 7 days for people without it" comes from people whose cycles were regular early in life |
+| 05:22 | More languages tonight? | Stopped at Portuguese. Seven translations, health pages included, are waiting for someone who speaks them | |
+| 06:45 | **Part 5.** Morning check | The builder is still waiting for the phone, so nothing has been built since 03:42. Portuguese and the builder's time limit are in the folder but not built | Shivam needs to restart the builder window |
+| 06:49 | Research paper laid out for posting | 7 references, each opened and checked. 3 tables, 2 charts | One slip corrected: predictions after at least 1 cycle come from 148 of the 159 women, because 11 logged only one |
+
+## Totals for the night
+
+- **Simulations on the laptop:** 24 rounds, 33,600 made-up lives, 23.5 million logged days, no failures.
+- **Phone rounds:** 14 finished, no failures. 3,500 random taps, and 376 real periods from the study data logged by tapping, 344 of them inside the range.
+- **Full walks through every screen:** 46 of 47 passed at midnight, then every one after that, up to 54 of 54 at 03:42.
+
+## After the night (24 December, morning)
+
+| Time | What | Result | Notes |
+|---|---|---|---|
+| 08:48 | Shivam built the first signed beta | 3 MB, no internet permission, Portuguese inside | |
+| 09:09 to 09:19 | The signed beta on the Galaxy A51 (`Test Beta.bat`) | 17 checks passed, 1 failed. No crash or freeze. 53 random taps | Failed: after a full close, the phone showed its app list instead of Oryvi. The record was intact in both later checks. The test now tries to open the app again and says so |
+| 09:10 to 09:23 | Review of the paper draft | Right about the year of reference 2, missing intervals, the interval score and the circular PMOS result | Checking it turned up two mistakes of our own. See `research/protocol.md`, addendum 6 |
+| 09:26 to 09:36 | The signed beta on the phone, second run | **18 of 18 passed**, 60 random taps, no crash or freeze | The earlier failure didn't come back |
+| 09:31 | Second review of the paper | It spotted that two PMOS rows didn't match. Cause: a second generator of made-up people, 5% steadier than the first. Replaced, and Table 2 run again | `research/protocol.md`, addendum 6 |
+| 09:37 | An untouched test, planned and frozen | `research/plan-mcphases.md`. The test code gave exactly the known figures on the 159 real women | Needs Shivam to get access, and to post the plan publicly first |
+| 09:39 | New logo, option D | Drawn into the app, the leaflets and the README. Version is now 2.0.0-beta2 | **Not built or seen on a phone yet** |
+| 09:44 to 09:51 | Folder made ready for GitHub | Notes in `docs/`, helpers in `tools/`, full report in `research/paper.md` | Private notes and data are kept out by `.gitignore` |
