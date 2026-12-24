@@ -20,6 +20,7 @@ const page = (file, title, about, body) => writeFileSync(root + 'website/' + fil
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#F3EEF8">
+<link rel="canonical" href="https://oryvi.space/${file}">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>

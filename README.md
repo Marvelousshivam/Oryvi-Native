@@ -4,7 +4,7 @@
 
 **A period tracker for Android that tells you how sure it is, and keeps everything on your phone.**
 
-**[Website](https://marvelousshivam.github.io/Oryvi-Native/)** · **[Download the beta](https://github.com/Marvelousshivam/Oryvi-Native/releases)** · **[The research](https://marvelousshivam.github.io/Oryvi-Native/research.html)**
+**[Website](https://oryvi.space/)** · **[Download the beta](https://github.com/Marvelousshivam/Oryvi-Native/releases)** · **[The research](https://oryvi.space/research.html)**
 
 Most trackers give you one date. Oryvi gives you a range, with the chance for each day, because cycles vary and one date hides that. There is no account, no ads and no internet permission.
 
