@@ -1,6 +1,6 @@
 # Changes
 
-## 2.0.0-beta2 (not released yet)
+## 2.0.0-beta2 (24 December 2026)
 
 The first public test version. (beta1 was only tried on our own phone. This one adds the new logo.) **Please keep your dates somewhere else too, until Oryvi has proved itself on your phone.**
 

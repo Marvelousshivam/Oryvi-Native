@@ -1,0 +1,234 @@
+<!doctype html>
+<!-- data-release="yes" shows "Get the beta". Change it to "no" to take the download buttons away. -->
+<html lang="en" data-release="yes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oryvi, a period tracker that tells you how sure it is</title>
+<meta name="description" content="A free, open source period tracker for Android. It shows your next period as a range with a chance for each day, and it has no internet permission.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1B1230">
+<meta property="og:title" content="Oryvi, a period tracker that tells you how sure it is">
+<meta property="og:description" content="Your next period as a range, with a chance for each day. No account, no internet permission.">
+<meta property="og:image" content="https://marvelousshivam.github.io/Oryvi-Native/img/share.png">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/poppins-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top">
+  <a class="brand" href="#main"><img src="img/logo.svg" width="34" height="34" alt="">Oryvi</a>
+  <nav aria-label="Page">
+    <a href="#month">A month</a>
+    <a href="#sure">How sure</a>
+    <a href="#private">Private</a>
+    <a href="research.html">Research</a>
+    <a class="out" href="https://github.com/Marvelousshivam/Oryvi-Native">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="h">
+  <div class="words">
+    <h1 id="h">A period tracker that tells you how sure it is.</h1>
+    <p class="lead">Many apps circle one date. Oryvi gives you a range, with a chance for each day, because bodies aren’t clocks.</p>
+    <p class="act">
+      <a class="btn if-yes" href="https://github.com/Marvelousshivam/Oryvi-Native/releases">Get the beta</a>
+      <a class="btn if-no" href="https://github.com/Marvelousshivam/Oryvi-Native">See it on GitHub</a>
+      <a class="quiet" href="#month">Scroll through a month</a>
+    </p>
+    <p class="small if-no">For Android 8 and later. The first beta is being tested and will appear on GitHub.</p>
+    <p class="small if-yes">For Android 8 and later. This is a beta, so keep your dates somewhere else too.</p>
+  </div>
+  <div class="pond" id="pond">
+    <canvas id="lotus" tabindex="0" role="slider" aria-label="Cycle day" aria-valuemin="1" aria-valuemax="28" aria-valuenow="15" aria-valuetext="Day 15, around ovulation, next period in 12 to 16 days"></canvas>
+    <div class="read" id="read" aria-hidden="true">
+      <strong id="r-day">Day 15</strong>
+      <span id="r-phase">Around ovulation</span>
+      <span class="when" id="r-when">Next period in 12 to 16 days</span>
+      <span class="hint" id="hint">Drag the pond to turn the days</span>
+    </div>
+  </div>
+</section>
+
+<section class="month" id="month" aria-labelledby="m">
+  <div class="intro">
+    <h2 id="m">One month, five days of it</h2>
+    <p>Every bead is a day. Scroll, and the month turns around the phone. The people on these screens are made up.</p>
+  </div>
+  <div class="turn">
+    <div class="stage" id="stage">
+      <canvas id="behind" aria-hidden="true"></canvas>
+      <div class="phone" id="phone">
+        <img class="on" src="img/day-3.webp" width="640" height="1378" alt="Oryvi on day 3. The lotus is a closed bud. Next period likely 17 to 21 January.">
+        <img src="img/day-10.webp" width="640" height="1378" alt="Oryvi on day 10. Next period in 16 to 25 days, marked as an early guess." loading="lazy">
+        <img src="img/day-15.webp" width="640" height="1378" alt="Oryvi on day 15, around ovulation. The lotus is fully open. Next period in 12 to 16 days." loading="lazy">
+        <img src="img/day-26.webp" width="640" height="1378" alt="Oryvi on day 26. Tired is chosen, and the app says it came around this time in 6 of 6 earlier cycles." loading="lazy">
+        <img src="img/day-29.webp" width="640" height="1378" alt="Oryvi on day 29. Your period could start any day, with a 38 in 100 chance today." loading="lazy">
+      </div>
+      <canvas id="front" aria-hidden="true"></canvas>
+    </div>
+    <div class="steps" id="steps">
+      <article data-day="3" class="p1"><h3>Day 3</h3><p class="ph">Period</p><p>The lotus is a closed bud. Your period has only just come, and there’s already a range for the next one.</p></article>
+      <article data-day="10" class="p2"><h3>Day 10</h3><p class="ph">After your period</p><p>New here? Then the range is wide, and Oryvi says why: “This is an early guess.” It narrows as it gets to know you.</p></article>
+      <article data-day="15" class="p3"><h3>Day 15</h3><p class="ph">Around ovulation</p><p>Fully open. How far the flower opens, and its colour, both tell you where you are before you read a word.</p></article>
+      <article data-day="26" class="p4"><h3>Day 26</h3><p class="ph">Days before your period</p><p>Tap Tired, and it tells you that tired came around now in 6 of 6 earlier cycles. So it may be your cycle, and not just you.</p></article>
+      <article data-day="29" class="p5"><h3>Day 29</h3><p class="ph">Any day now</p><p>It still won’t pretend to know the day. It gives today a 38 in 100 chance, and says it’s most likely by the 27th.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="day ranges" aria-labelledby="w">
+  <div class="wrap">
+    <h2 id="w">Some cycles are steady. Some really aren’t.</h2>
+    <p class="lead">So the range isn’t the same for everyone. Here are three made-up people, straight from the app.</p>
+    <div class="three">
+      <figure><img src="img/range-steady.webp" alt="Next period in 12 to 16 days. Nine bars, tallest in the middle at 25 in 100." loading="lazy"><figcaption>Steady, about 28 days. A narrow range.</figcaption></figure>
+      <figure><img src="img/range-pmos.webp" alt="Next period in 3 to 23 days. Many low bars." loading="lazy"><figcaption>With PMOS, which used to be called PCOS. A wide one.</figcaption></figure>
+      <figure><img src="img/range-irregular.webp" alt="Next period in 11 to 35 days. Many low bars, the tallest at 4 in 100." loading="lazy"><figcaption>Very irregular. Wider still, and the app says so.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="day longer" aria-labelledby="l">
+  <div class="wrap split">
+    <div class="phone lean"><img src="img/day-51.webp" width="640" height="1378" alt="Oryvi on day 51. It reads: a longer cycle this time. The count simply carries on." loading="lazy"></div>
+    <div>
+      <h2 id="l">Day 51 isn’t late. It’s a longer cycle this time.</h2>
+      <p>If your cycles vary, Oryvi never tells you that you’re late. It keeps counting, and tells you what can stretch a cycle.</p>
+      <p>You can tell it about PMOS, irregular cycles, perimenopause or birth control, and it starts from different numbers. In our simulations, that one question about PMOS took the first ranges from holding 67% of the time to 82%. We aim for 80%.</p>
+    </div>
+  </div>
+</section>
+
+<section class="night sure" id="sure" aria-labelledby="s">
+  <div class="wrap split">
+    <div class="count">
+      <svg id="hundred" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+      <p><strong>89</strong> in 100</p>
+    </div>
+    <div>
+      <h2 id="s">We checked. Here’s how it did.</h2>
+      <p class="lead">We replayed the app over cycles from 159 real women and counted how often the true length fell inside the range.</p>
+      <p>It was 89 times in 100, over 1,490 predictions. We were aiming for 80, so the ranges are a bit wider than they need to be.</p>
+      <h3>Where it falls short</h3>
+      <ul>
+        <li>For very irregular cycles the range is too narrow. In simulations it held 73 to 75 times in 100.</li>
+        <li>Nearly all of those women had regular cycles, so nothing is proven yet for real people with PMOS.</li>
+        <li>We improved the maths after seeing how it did on this data, so it still needs a test on data it has never met. That test is planned, and the plan is public.</li>
+      </ul>
+      <p><a href="research.html">See all the research</a>, or go straight to <a href="report.html">the full report</a>. It hasn’t been peer reviewed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="day shelf" aria-labelledby="t">
+  <div class="wrap">
+    <h2 id="t">For everyday things</h2>
+  </div>
+  <div class="row" tabindex="0" role="region" aria-label="Screens from the app. Scroll sideways.">
+    <figure><div class="phone"><img src="img/log.webp" width="640" height="1378" alt="Logging a day: flow, mood faces and symptoms" loading="lazy"></div><figcaption><b>Log what matters to you</b>Flow, mood, pain, symptoms, or one of your own.</figcaption></figure>
+    <figure><div class="phone"><img src="img/calendar.webp" width="640" height="1378" alt="Calendar with cramps marked on 5 and 6 November, just before a period" loading="lazy"></div><figcaption><b>Follow one thing</b>Choose cramps and see the days they really came.</figcaption></figure>
+    <figure><div class="phone"><img src="img/patterns.webp" width="640" height="1378" alt="Past cycles, and how many periods came inside the range" loading="lazy"></div><figcaption><b>See how its guesses did</b>Its last few ranges, beside what really happened.</figcaption></figure>
+    <figure><div class="phone"><img src="img/conditions.webp" width="640" height="1378" alt="A setup question: has a doctor told you that you have any of these? PMOS is chosen" loading="lazy"></div><figcaption><b>Skip any question</b>Each one tells you why it’s asked.</figcaption></figure>
+    <figure><div class="phone"><img src="img/health.webp" width="640" height="1378" alt="A list of health pages, from PMOS to easing cramps" loading="lazy"></div><figcaption><b>Read without being watched</b>14 health pages, kept inside the app.</figcaption></figure>
+    <figure><div class="phone dark"><img src="img/night.webp" width="640" height="1378" alt="The home screen in dark mode" loading="lazy"></div><figcaption><b>Open it at 3 am</b>It’s dark when your phone is.</figcaption></figure>
+  </div>
+</section>
+
+<section class="day tongues" aria-labelledby="g">
+  <div class="wrap split">
+    <div>
+      <h2 id="g">In your language</h2>
+      <div class="says" id="says">
+        <button type="button" data-l="en" lang="en" aria-pressed="true">Day</button>
+        <button type="button" data-l="hi" lang="hi" aria-pressed="false">दिन</button>
+        <button type="button" data-l="bn" lang="bn" aria-pressed="false">দিন</button>
+        <button type="button" data-l="mr" lang="mr" aria-pressed="false">दिवस</button>
+        <button type="button" data-l="es" lang="es" aria-pressed="false">Día</button>
+        <button type="button" data-l="fr" lang="fr" aria-pressed="false">Jour</button>
+        <button type="button" data-l="de" lang="de" aria-pressed="false">Tag</button>
+      </div>
+      <p>English, Hindi, Bengali, Marathi, Spanish, French and German. Portuguese is in there too, but we haven’t taken its picture yet.</p>
+      <p>An AI wrote the translations, and they need people who speak the language. <a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/CONTRIBUTING.md">Fixing one awkward sentence is a real help.</a></p>
+    </div>
+    <div class="phone"><img id="tongue" src="img/lang-en.webp" width="640" height="1378" alt="The home screen in English" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="night private" id="private" aria-labelledby="p">
+  <div class="wrap">
+    <h2 id="p">It can’t tell anyone. It has no way to.</h2>
+    <p class="lead">Oryvi doesn’t have Android’s internet permission. That isn’t a promise about what we’ll do with your data. We never get it.</p>
+    <dl>
+      <div><dt>One file, on your phone</dt><dd>Encrypted, with a key that Android keeps. No account, and no server to break into.</dd></div>
+      <div><dt>Backups only you can open</dt><dd>Save one to Google Drive if you like. Google holds a file it can’t read. If you lose both the passphrase and the recovery key, nobody can open it, and that includes us.</dd></div>
+      <div><dt>Reminders that keep quiet</dt><dd>“Something may come up soon.” They say more only if you ask them to.</dd></div>
+      <div><dt>Open for anyone to check</dt><dd>All the code is public under the GPL. <a href="privacy.html">The privacy policy</a> is short.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="day open" id="open" aria-labelledby="o">
+  <div class="wrap">
+    <h2 id="o">It’s all out in the open</h2>
+    <p class="lead">You shouldn’t have to take our word for any of this.</p>
+    <ul>
+      <li><a href="research.html"><b>The research</b><span>How often the range is right, and what we got wrong on the way</span></a></li>
+      <li><a href="report.html"><b>The full report</b><span>Every method, table and formula</span></a></li>
+      <li><a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/engine-3/research/plan-mcphases.md"><b>The next test</b><span>What we’ll measure, written down before we have the data</span></a></li>
+      <li><a href="privacy.html"><b>The privacy policy</b><span>Short, because there’s nothing to collect</span></a></li>
+      <li><a href="https://github.com/Marvelousshivam/Oryvi-Native"><b>The code</b><span>The whole app, the study and this page</span></a></li>
+      <li><a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/docs/decisions.md"><b>Why it’s built this way</b><span>The choices behind it, and the ideas we dropped</span></a></li>
+      <li><a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/docs/design.md"><b>The design</b><span>Colours, motion and words, with the reasons</span></a></li>
+      <li><a href="changes.html"><b>What changed</b><span>Every version, and what isn’t proven yet</span></a></li>
+      <li><a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/CONTRIBUTING.md"><b>How to help</b><span>Translations, health pages, testing and code</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="day before" aria-labelledby="b">
+  <div class="wrap split">
+    <div>
+      <h2 id="b">Before you rely on it</h2>
+      <p class="lead">Oryvi is a beta made by one person. Please know this first.</p>
+    </div>
+    <ul>
+      <li><b>It isn’t contraception.</b> It can’t tell you whether you’re pregnant, or what condition you have.</li>
+      <li><b>No doctor has reviewed the health pages yet.</b> Each one lists its sources. If you work in health, we’d love your eyes on them.</li>
+      <li><b>Keep your dates somewhere else too,</b> until it has proved itself on your phone. It has been tested on one model so far, a Galaxy A51.</li>
+      <li><b>Moving from Clue, Flo or drip?</b> The import has only been tried with made-up files. Keep your old app until you’ve checked the result.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="night last" aria-labelledby="e">
+  <canvas id="bud" aria-hidden="true"></canvas>
+  <h2 id="e">And then it starts again.</h2>
+  <p class="act">
+    <a class="btn if-yes" href="https://github.com/Marvelousshivam/Oryvi-Native/releases">Get the beta</a>
+    <a class="btn if-no" href="https://github.com/Marvelousshivam/Oryvi-Native">See it on GitHub</a>
+  </p>
+  <p class="small">Free, with no ads and nothing to pay for.</p>
+</section>
+
+</main>
+
+<footer>
+  <div>
+    <p class="made">Made by Shivam, with data.</p>
+    <p>1,649 real cycles from 159 women, and 78,000 simulated ones. Claude, an AI system by Anthropic, ran the simulations and tests, and helped build the app.</p>
+  </div>
+  <div>
+    <p>Free software under the <a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/LICENSE">GPL-3.0</a>.</p>
+    <p>This page has no cookies and no trackers, and loads nothing from anyone else.</p>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

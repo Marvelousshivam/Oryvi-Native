@@ -1,0 +1,8 @@
+{
+  "name": "oryvi-site",
+  "private": true,
+  "type": "module",
+  "description": "Makes the reading pages of the website from the project's own files.",
+  "scripts": { "build": "node build.js" },
+  "dependencies": { "katex": "^0.19.1", "marked": "^18.4.4" }
+}

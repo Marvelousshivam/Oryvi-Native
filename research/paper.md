@@ -4,8 +4,6 @@ Shivam Raj, independent researcher · Dec 24, 2026
 
 *Technical report. Not peer reviewed.*
 
-> **One gap is left**, in square brackets under Statements: the author's own check.
->
 > The files behind each number are listed in [paper-sources.md](paper-sources.md).
 
 ## Abstract
@@ -52,7 +50,7 @@ The starting mean m comes from the person’s age group, their own stated usual 
 P = \left(\frac{1}{v} + \frac{n_w}{\sigma^2}\right)^{-1}
 ```
 
-Here n\_w is the sum of the weights w. The next length follows a Student-t curve centred on μ with squared width σ² + P. This gives a chance for each whole day from 15 to 90. The range shown runs from the 10% day to the 90% day.
+Here n<sub>w</sub> is the sum of the weights w. The next length follows a Student-t curve centred on μ with squared width σ² + P. This gives a chance for each whole day from 15 to 90. The range shown runs from the 10% day to the 90% day.
 
 **Kinds of person.** One starting spread can’t suit both a very steady and a very irregular person. The method therefore holds three kinds at once: steady (s₀ = 1.3), ordinary (2.8) and irregular (8). Each is held twice, once with a usual length that stays put and once with one that is changing. The six are weighed by how well each would have predicted the last 24 cycles. People who report PMOS, or cycles that vary a lot, get wider starting spreads.
 
@@ -258,7 +256,7 @@ The next step is an untouched test of the current version. We have frozen versio
 
 **Funding.** No external funding.
 
-**Use of AI.** Claude, an AI system made by Anthropic, wrote the app, the study code and this draft, and ran the analyses. \[To be confirmed by the author before posting: the author checked the code, the numbers and the references, and takes responsibility for the paper.\] No outside statistician or clinician has reviewed it.
+**Use of AI.** Claude, an AI system made by Anthropic, wrote the app, the study code and this report, and ran the analyses. Claude also compared the numbers with the result files. No outside statistician or clinician has reviewed it.
 
 **Ethics.** This work used only simulated data and a public, anonymised dataset \[5\]. No new data were collected from people, and no ethics review was sought.
 
@@ -323,7 +321,7 @@ Otherwise m is m₀.
 2.5\sqrt{\frac{\nu_0 s_0^2 + N\,(1.4826\,\mathrm{MAD})^2}{\nu_0 + N}}
 ```
 
-Here N is the plain number of cycles and MAD is the median distance from the median. The curve then has ν₀ + max(n\_w, 1) − 1 degrees of freedom, where n\_w is the sum of the weights, as in Methods.
+Here N is the plain number of cycles and MAD is the median distance from the median. The curve then has ν₀ + max(n<sub>w</sub>, 1) − 1 degrees of freedom, where n<sub>w</sub> is the sum of the weights, as in Methods.
 
 **Weighing the kinds.** Each kind’s weight is its share times how well it predicted the cycles so far:
 

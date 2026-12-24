@@ -62,5 +62,8 @@ Times are Indian time. Only what was really measured.
 | 09:26 to 09:36 | The signed beta on the phone, second run | **18 of 18 passed**, 60 random taps, no crash or freeze | The earlier failure didn't come back |
 | 09:31 | Second review of the paper | It spotted that two PMOS rows didn't match. Cause: a second generator of made-up people, 5% steadier than the first. Replaced, and Table 2 run again | `research/protocol.md`, addendum 6 |
 | 09:37 | An untouched test, planned and frozen | `research/plan-mcphases.md`. The test code gave exactly the known figures on the 159 real women | Needs Shivam to get access, and to post the plan publicly first |
-| 09:39 | New logo, option D | Drawn into the app, the leaflets and the README. Version is now 2.0.0-beta2 | **Not built or seen on a phone yet** |
+| 09:39 | New logo, option D | Drawn into the app, the leaflets and the README. Version is now 2.0.0-beta2 | Built and tested later that morning, see below |
 | 09:44 to 09:51 | Folder made ready for GitHub | Notes in `docs/`, helpers in `tools/`, full report in `research/paper.md` | Private notes and data are kept out by `.gitignore` |
+| 10:10 | Shivam built the signed beta2 | 3 MB, no internet permission, all 7 language files inside | First build since the helpers moved to `tools/` |
+| 10:11 to 10:21 | The signed beta2 on the Galaxy A51 | **18 of 18 passed**, 60 random taps, no crash or freeze | Installed over beta1. Fingerprint, Drive, recovery key, reminders and the widget still need trying by hand |
+| 10:12 to 10:28 | Website | A front page and four reading pages in `website/` | Checked in Chrome's engine only |

@@ -18,4 +18,6 @@ Results go to `.sync/` in the project folder, which git ignores.
 | `people-only` | Phone tests skip the walk through every screen and spend their time on random taps and made-up people |
 | `pictures` | Overrides `people-only`, so the walk runs and saves its pictures |
 
+`site/` is separate: it makes the reading pages of the [website](../website/README.md).
+
 None of these scripts unlocks a phone or takes over the computer's screen.

@@ -1,0 +1,98 @@
+<!doctype html>
+<!-- Made by tools/site/build.js. Change the source file, not this one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oryvi research: how often the range is right</title>
+<meta name="description" content="How we tested the period predictor in Oryvi, what it got wrong, and every file behind it.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F3EEF8">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="img/logo.svg" width="34" height="34" alt="">Oryvi</a>
+  <nav aria-label="Site">
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="report.html">Report</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="changes.html">Changes</a>
+    <a href="https://github.com/Marvelousshivam/Oryvi-Native">GitHub</a>
+  </nav>
+</header>
+<main id="main">
+<div class="paper wide">
+  <h1>The research, mistakes included</h1>
+  <p class="lead">Oryvi says how sure it is. So there’s one question that matters most: when it gives a range, how often is it right?</p>
+  <p class="act"><a class="btn" href="report.html">Read the full report</a> <a class="quiet" href="#files">See the files behind it</a></p>
+
+  <h2 id="results">How often the range held</h2>
+  <p>We aim for 80 times in 100. Below that, the range is too narrow and lets people down. Far above it, the range is wider than it needs to be.</p>
+  <figure class="dots">
+    <div class="axis" aria-hidden="true"><span></span><span class="t"><i style="left:0">60%</i><i style="left:50%" class="aim">Aim: 80%</i><i style="left:100%">100%</i></span><span></span></div>
+    <div class="dot real"><span>Real women, mostly regular</span><span class="t" aria-hidden="true"><i class="ci" style="left:67.50%;right:calc(100% - 75.00%)"></i><i class="pt" style="left:72.50%"></i></span><b>89%</b></div>
+    <div class="dot"><span>Typical</span><span class="t" aria-hidden="true"><i class="ci" style="left:61.75%;right:calc(100% - 64.00%)"></i><i class="pt" style="left:63.00%"></i></span><b>85.2%</b></div>
+    <div class="dot"><span>Irregular, app not told</span><span class="t" aria-hidden="true"><i class="ci" style="left:35.75%;right:calc(100% - 38.25%)"></i><i class="pt" style="left:37.00%"></i></span><b>74.8%</b></div>
+    <div class="dot"><span>Irregular, app told</span><span class="t" aria-hidden="true"><i class="ci" style="left:50.00%;right:calc(100% - 52.50%)"></i><i class="pt" style="left:51.25%"></i></span><b>80.5%</b></div>
+    <div class="dot"><span>PMOS, app not told</span><span class="t" aria-hidden="true"><i class="ci" style="left:30.75%;right:calc(100% - 33.75%)"></i><i class="pt" style="left:32.25%"></i></span><b>72.9%</b></div>
+    <div class="dot"><span>PMOS, app told</span><span class="t" aria-hidden="true"><i class="ci" style="left:51.25%;right:calc(100% - 54.25%)"></i><i class="pt" style="left:52.75%"></i></span><b>81.1%</b></div>
+    <figcaption>Share of true cycle lengths inside the range, after at least 1 logged cycle. The thin line through each dot is its 95% interval. Filled: 1,490 predictions for 159 real women. Open: 24,000 predictions a row for simulated people.</figcaption>
+  </figure>
+  <p>So for regular cycles the ranges are too wide. For irregular ones they’re too narrow, unless the person tells the app, and then they’re close. When we also made the logs messy, very irregular people were back down to 75%, even when they had told the app.</p>
+
+  <h2 id="date">Is the date better than a simple average?</h2>
+  <p>Barely, for people with regular cycles. For the real women, Oryvi’s middle date missed by 2.11 days on average, and a plain average of the last six cycles missed by 2.19. Nobody would notice the difference.</p>
+  <p>What it adds is the range. A plain average can’t tell you how wrong it might be.</p>
+
+  <h2 id="mistakes">What we got wrong on the way</h2>
+  <ul class="rows">
+    <li><b>The first version was too cautious.</b> On its first contact with real cycles the range held 91% of the time, which is wider than anyone needs. We changed it twice, and it now holds 89%. Because we had seen the data by then, that’s no longer an untouched test.</li>
+    <li><b>Some averages covered only part of the data.</b> The first draft counted each woman’s first 12 cycles and said it was all of them. Fixed, and said so in the report.</li>
+    <li><b>We gave one step the credit for another’s work.</b> Handling forgotten periods got better because the app became better at spotting them, and not because it trusted them less.</li>
+    <li><b>The main PMOS result is partly circular.</b> Our simulated people follow the same published averages the app starts from. So we built seven more groups that break those averages. Asking about PMOS helped in most of them, and made ranges too wide where cycles were milder.</li>
+  </ul>
+
+  <h2 id="next">The next test</h2>
+  <p>This version has never met data it wasn’t improved on. So we froze it, wrote down exactly what we’ll measure and how we’ll read the result, and published that before asking for the data.</p>
+  <ol class="line">
+    <li><b>Version 1</b><span>Tested on real cycles nobody had looked at. Held 91%.</span></li>
+    <li><b>Version 2</b><span>Narrower for steady people. Held 89%.</span></li>
+    <li><b>Version 3, in the app now</b><span>Better with forgotten periods and changing cycles. Held 89%. Frozen on 24 December 2026.</span></li>
+    <li class="open"><b>An untouched test</b><span>On mcPHASES, 42 young adults in Canada, 13 of whom said their cycles were irregular. Not run yet. <a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/engine-3/research/plan-mcphases.md">Read the plan</a>.</span></li>
+  </ol>
+  <p>Whatever it shows, we’ll publish it here.</p>
+
+  <h2 id="files">Check our work</h2>
+  <p>Every number comes from a file you can open, made by code you can run.</p>
+  <dl class="files">
+    <div><dt><a href="report.html">The full report</a></dt><dd>Methods, results, limits, references, and the maths in full. Not peer reviewed.</dd></div>
+    <div><dt><a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/research/protocol.md">The study plan</a></dt><dd>Written before the results, with every later change and its time.</dd></div>
+    <div><dt><a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/research/results-real.md">Results on real cycles</a></dt><dd>Every table, including the ones that don’t flatter us.</dd></div>
+    <div><dt><a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/research/results.md">Results on simulated people</a></dt><dd>6,000 people and 78,000 cycles.</dd></div>
+    <div><dt><a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/research/sensitivity.md">If the PMOS averages are wrong</a></dt><dd>Seven groups that break our assumptions.</dd></div>
+    <div><dt><a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/research/chances.md">Do the daily chances come true?</a></dt><dd>When the app says 20 in 100, does it happen 20 times?</dd></div>
+    <div><dt><a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/research/tuning.md">How the settings were chosen</a></dt><dd>With the ideas we tried and dropped.</dd></div>
+    <div><dt><a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/research/paper-sources.md">Where each number comes from</a></dt><dd>The file behind every part of the report.</dd></div>
+    <div><dt><a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/core/src/main/kotlin/space/oryvi/core/Prediction.kt">The prediction itself</a></dt><dd>The same code runs in the app and in the study.</dd></div>
+    <div><dt><a href="https://github.com/Marvelousshivam/Oryvi-Native/tree/main/research">Everything in the folder</a></dt><dd>With the scripts, and how to run them again.</dd></div>
+  </dl>
+
+  <h2 id="data">The data we can’t give you</h2>
+  <p>The real cycles were published by Marquette University, without names. Their licence doesn’t allow sharing changed copies, so ours aren’t here. You can <a href="https://epublications.marquette.edu/data_nfp/7">get the original from them</a>. The simulated people can be made again from our code.</p>
+  <p>Please don’t send us your own cycle dates. We don’t collect them, and we don’t want to.</p>
+
+  <h2 id="cite">Using this in your own work</h2>
+  <p>Raj S. Honest ranges: an offline period predictor tested on simulated people and 159 real women. Technical report, version engine-3, 2026. github.com/Marvelousshivam/Oryvi-Native</p>
+  <p>If you study cycles or PMOS, or you build a tracker of your own, take the test and run it on yours. If you find a mistake, <a href="https://github.com/Marvelousshivam/Oryvi-Native/issues">please tell us</a>.</p>
+</div>
+</main>
+<footer>
+  <div><p class="made">Made by Shivam, with data.</p><p><a href="index.html">Back to the front page</a></p></div>
+  <div><p>Free software under the <a href="https://github.com/Marvelousshivam/Oryvi-Native/blob/main/LICENSE">GPL-3.0</a>.</p><p>This page has no cookies and no trackers, and loads nothing from anyone else.</p></div>
+</footer>
+</body>
+</html>

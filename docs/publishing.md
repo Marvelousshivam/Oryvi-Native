@@ -25,7 +25,7 @@ The file is `release\Oryvi-….apk`. It sits next to the test version and doesn'
 **Check first**
 - [ ] The signing key is copied somewhere safe, outside this computer
 - [ ] No key, password or real person's data is in the project. `.gitignore` leaves out `private/`, `release/`, `.sync/`, `research/real/` and `research/data/`
-- [ ] The author has checked the report's code, numbers and references, and its last gap says so
+- [ ] The report says only what is true about who checked it (Statements, Use of AI)
 
 **The first upload**
 
@@ -50,7 +50,7 @@ git push -u origin main
 
 **Automatic builds**
 
-On GitHub, choose Add file, then Create new file. Name it `.github/workflows/build.yml` and paste in [`github/build.yml`](github/build.yml). From then on GitHub tests every change and checks that the app still can't reach the internet. The other three files in `docs/github/` are forms for people who report something: add each one as `.github/ISSUE_TEMPLATE/` plus its name.
+On GitHub, choose Add file, then Create new file. Name it `.github/workflows/build.yml` and paste in [`github/build.yml`](github/build.yml). From then on GitHub tests every change and checks that the app still can't reach the internet. `pages.yml` puts the website online, as described in [`website/README.md`](../website/README.md). The other three files in `docs/github/` are forms for people who report something: add each one as `.github/ISSUE_TEMPLATE/` plus its name.
 
 **Freeze the study's version, before asking for the mcPHASES data**
 
