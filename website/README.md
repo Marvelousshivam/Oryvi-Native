@@ -11,6 +11,7 @@ A front page and four reading pages, with no libraries, no cookies and no reques
 | `style.css` | Colours and type, taken from the app |
 | `site.js` | The lotus and its ring of days, drawn the way the app draws them |
 | `img/` | Screens from the app's own phone tests. **Everyone in them is made up** |
+| `email/` | Pictures used by emails we send. Keep them here, or old emails lose their pictures |
 | `fonts/` | Poppins, under the SIL Open Font License 1.1 |
 
 ## After changing the report, privacy policy or changelog
