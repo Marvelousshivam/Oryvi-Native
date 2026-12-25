@@ -1,13 +1,21 @@
 package space.oryvi.app.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -51,13 +60,17 @@ import kotlin.math.roundToInt
 
 /** The answer most people open the app for: how many days, which dates, and how likely each one is. */
 @Composable
-fun NextPeriodCard(s: CycleState, settings: CycleSettings, record: TrackRecord?, today: LocalDate, still: Boolean) = Panel {
+fun NextPeriodCard(s: CycleState, settings: CycleSettings, record: TrackRecord?, today: LocalDate, still: Boolean, open: Boolean, toggle: () -> Unit) = Panel {
     val type = MaterialTheme.typography
     Column(Modifier.padding(18.dp), Arrangement.spacedBy(6.dp)) {
         countdown(s, today)?.let { Text(it, style = type.headlineMedium) }
         Text(nextLine(s, settings), style = type.titleMedium)
-        if (s.odds.size > 1) Odds(s, still)
         Text(whyLine(s, record, settings.varies), style = type.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // The answer first. The day-by-day chances wait behind one tap, and stay open for anyone who likes them.
+        if (s.odds.size > 1) {
+            TextButton(toggle, contentPadding = PaddingValues(0.dp)) { Text(if (open) tr("Hide the chance for each day") else tr("See the chance for each day")) }
+            AnimatedVisibility(open, enter = if (still) EnterTransition.None else expandVertically() + fadeIn(), exit = if (still) ExitTransition.None else shrinkVertically() + fadeOut()) { Odds(s, still) }
+        }
     }
 }
 

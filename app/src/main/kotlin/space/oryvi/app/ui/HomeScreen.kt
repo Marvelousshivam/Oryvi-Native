@@ -53,6 +53,7 @@ import space.oryvi.core.Sign
 import space.oryvi.core.Situation
 import space.oryvi.core.Timing
 import space.oryvi.core.Usual
+import space.oryvi.core.daysPastRange
 import space.oryvi.core.TrackRecord
 import java.time.LocalDate
 import kotlin.math.roundToInt
@@ -140,7 +141,7 @@ fun HomeScreen(model: OryviModel, saved: Saved, today: LocalDate, still: Boolean
                 }
                 }
                 }
-                val period: @Composable () -> Unit = { NextPeriodCard(state, settings, record, today, still) }
+                val period: @Composable () -> Unit = { NextPeriodCard(state, settings, record, today, still, saved.prefs.dayChances) { model.prefs { it.copy(dayChances = !it.dayChances) } } }
                 val fertile: @Composable () -> Unit = {
                     val range = state.usefulFertileDays()
                     if (range == null && state.fertileEstimate != null && settings.goal == Goal.Conceive) Panel {
@@ -284,7 +285,9 @@ fun whyLine(s: CycleState, r: TrackRecord?, varies: Boolean = false): String {
     val base = when {
         s.timing is Timing.NeedsUpdate -> return tr("Add it in the calendar and predictions will pick up again.")
         // Someone who is late needs to know what changed, not how steady they used to be.
-        s.timing is Timing.Late && varies -> return tr("Cycles that vary often run past the range. The count simply carries on.")
+        // "Usual" only once there are a few cycles to call usual. Never "late": it's information, not an alarm.
+        s.timing is Timing.Late && varies && s.completedLengths.size < 3 -> return tr("This is {0} past the range Oryvi expected, which ended on {1}. That can happen when cycles vary, and the count carries on.", days(s.daysPastRange), s.nextPeriodRange.end.short())
+        s.timing is Timing.Late && varies -> return tr("This is {0} past your usual range, which ended on {1}. That can happen when cycles vary, and the count carries on.", days(s.daysPastRange), s.nextPeriodRange.end.short())
         s.timing is Timing.Late -> return tr("Your usual range ended on {0}.", s.nextPeriodRange.end.short())
         s.timing == Timing.DueNow -> return tr("Most likely by {0}.", s.nextPeriodRange.end.short())
         s.ovulation != null -> s.ovulation!!.let { o ->

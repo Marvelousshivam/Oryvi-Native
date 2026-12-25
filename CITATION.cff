@@ -5,8 +5,8 @@ type: software
 authors:
   - given-names: Shivam
     family-names: Raj
-version: 2.0.0-beta2
-date-released: "2026-12-24"
+version: 2.0.0-beta3
+date-released: "2026-12-25"
 url: "https://oryvi.space/"
 doi: 10.5281/zenodo.25589420
 identifiers:

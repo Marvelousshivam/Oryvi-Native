@@ -48,6 +48,8 @@ data class Prefs(
     val backupUri: String? = null,
     val lastBackup: Long = 0,
     val backupPending: Boolean = false,
+    /** The chance for each day is open on the home screen. */
+    val dayChances: Boolean = false,
 )
 
 data class Saved(val data: OryviData = OryviData(), val prefs: Prefs = Prefs())
@@ -105,7 +107,7 @@ class Store(context: Context) {
         put("reduceMotion", p.reduceMotion); put("plainHome", p.plainHome); put("widgetWords", p.widgetWords); put("language", p.language?.code); put("health", p.health)
         put("name", p.name); put("openWords", p.openWords)
         put("backupHeader", p.backupHeader); put("backupKey", p.backupKey); put("backupUri", p.backupUri)
-        put("lastBackup", p.lastBackup); put("backupPending", p.backupPending)
+        put("lastBackup", p.lastBackup); put("backupPending", p.backupPending); put("dayChances", p.dayChances)
     }
 
     private fun prefs(o: JsonObject): Prefs {
@@ -117,7 +119,7 @@ class Store(context: Context) {
             o["reminderHour"]?.jsonPrimitive?.intOrNull ?: 20, flag("reduceMotion"), flag("plainHome"), flag("widgetWords"), Language.of(text("language")) ?: Language.Hindi.takeIf { flag("hindi") }, flag("health"),
             text("name").orEmpty(), flag("openWords"),
             text("backupHeader"), text("backupKey"), text("backupUri"),
-            o["lastBackup"]?.jsonPrimitive?.longOrNull ?: 0, flag("backupPending"),
+            o["lastBackup"]?.jsonPrimitive?.longOrNull ?: 0, flag("backupPending"), flag("dayChances"),
         )
     }
 

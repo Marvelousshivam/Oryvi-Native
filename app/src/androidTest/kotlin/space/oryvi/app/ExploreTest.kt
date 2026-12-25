@@ -2,11 +2,13 @@ package space.oryvi.app
 
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -17,8 +19,8 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -147,7 +149,7 @@ class ExploreTest {
                 val target = ui.onNode(SemanticsMatcher("node ${node.id}") { it.id == node.id })
                 val result = try {
                     if (node.config.getOrNull(SemanticsActions.OnClick) != null) {
-                        try { target.performScrollTo() } catch (_: AssertionError) { }
+                        if (!bring(target)) log.append("      couldn't be scrolled fully into view\n")
                         target.performClick()
                     }
                     ui.waitForIdle(); "ok"
@@ -172,6 +174,26 @@ class ExploreTest {
             app.close()
         }
     }
+
+    /**
+     * Scrolls something into view, and gives up after a few tries. The test library's own performScrollTo keeps trying forever
+     * when something can't be shown completely, which held up a whole night.
+     */
+    private fun bring(target: SemanticsNodeInteraction): Boolean {
+        repeat(12) {
+            val node = target.fetchSemanticsNode()
+            val list = generateSequence(node.parent) { it.parent }.firstOrNull { it.config.getOrNull(SemanticsActions.ScrollBy) != null } ?: return true
+            val view = list.boundsInRoot; val at = Rect(node.positionInRoot, node.size.toSize())
+            val x = if (list.config.getOrNull(SemanticsProperties.HorizontalScrollAxisRange) != null) distance(at.left - view.left, at.right - view.right) else 0f
+            val y = if (list.config.getOrNull(SemanticsProperties.VerticalScrollAxisRange) != null) distance(at.top - view.top, at.bottom - view.bottom) else 0f
+            if (x == 0f && y == 0f) return true
+            ui.runOnUiThread { list.config.getOrNull(SemanticsActions.ScrollBy)?.action?.invoke(x, y) }
+            ui.waitForIdle()
+        }
+        return false
+    }
+    /** The shorter way to line up either edge, or none when it already fills the view. */
+    private fun distance(a: Float, b: Float): Float = if (a > 0f && b > 0f) minOf(a, b) else if (a < 0f && b < 0f) maxOf(a, b) else 0f
 
     private fun name(n: SemanticsNode): String {
         val c = n.config

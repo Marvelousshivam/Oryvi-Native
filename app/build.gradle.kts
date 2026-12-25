@@ -1,4 +1,5 @@
 import java.util.Random
+import java.util.concurrent.TimeUnit
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -14,8 +15,8 @@ android {
         applicationId = "space.oryvi.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "2.0.0-beta2"
+        versionCode = 5
+        versionName = "2.0.0-beta3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {
@@ -98,6 +99,20 @@ if (rootProject.file(".sync/pictures").exists()) {
     android.defaultConfig.testInstrumentationRunnerArguments["class"] = "space.oryvi.app.AppTest,space.oryvi.app.HealthTest,space.oryvi.app.SmoothTest"
     tasks.matching { it.name == "assembleUitestAndroidTest" }.configureEach { finalizedBy("connectedUitestAndroidTest") }
 }
+
+// A phone test that got stuck keeps its log open on the laptop, and then no new test can start. Closing the test copy of the app ends it.
+val endStuckTest = tasks.register("endStuckTest") {
+    val adb = androidComponents.sdkComponents.adb
+    val results = layout.buildDirectory.dir("outputs/androidTest-results/connected")
+    doLast {
+        val locks = results.get().asFile.walk().filter { it.name.endsWith(".lck") }.toList()
+        if (locks.any { !it.delete() }) {
+            ProcessBuilder(adb.get().asFile.path, "shell", "am", "force-stop", "space.oryvi.app.uitest").redirectErrorStream(true).start().waitFor(20, TimeUnit.SECONDS)
+            for (i in 1..60) { if (locks.all { !it.exists() || it.delete() }) break; Thread.sleep(1000) }
+        }
+    }
+}
+tasks.matching { it.name == "connectedUitestAndroidTest" }.configureEach { dependsOn(endStuckTest) }
 
 // Real cycles for the phone tests. The study data can't be shared, so this only does something on a laptop that has the file.
 // Three women, chosen by the seed, travel to the test copy of the app as "age x length.flow_length.flow".

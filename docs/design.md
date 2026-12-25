@@ -124,7 +124,7 @@ Navigation floats over the content instead of sitting in a bar. Four icons, and 
 | Pregnant or postpartum | Predictions are paused | Why, and how to resume | Half open, no ring |
 | Nothing logged | Ready when you are | How to begin | Bud |
 
-**Numbers first.** The first card answers "when?" in days ("In 12 to 16 days"), then dates, then one bar for each day's chance. Tap or slide to read a day: "Tuesday 6 January: 19 in 100". Pale bars fall outside the range. It's the same calculation as the range, so the two can never disagree.
+**Numbers first.** The first card answers "when?" in days ("In 12 to 16 days"), then dates, then why, in a sentence. One tap opens a bar for each day's chance, and it stays open for people who like it. Tap or slide to read a day: "Tuesday 6 January: 19 in 100". Pale bars fall outside the range. It's the same calculation as the range, so the two can never disagree.
 
 **It knows you.** "Around now, for you" lists what this person logged at the same point in at least 3 past cycles and 60% of the ones they logged then, with one dot per cycle. "In about 3 days" looks ahead. Before ovulation it counts from the last period, after it back from the next one.
 

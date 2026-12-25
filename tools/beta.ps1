@@ -35,6 +35,33 @@ if (-not $sdk) { $sdk = "$env:LOCALAPPDATA\Android\Sdk" }
 $tools = Get-ChildItem (Join-Path $sdk 'build-tools') -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' } | Sort-Object { [version]$_.Name } | Select-Object -Last 1
 if (-not $tools) { Stop-With 'The Android build tools were not found.' }
 
+# The builder window works in the same folders, so wait until it's between jobs.
+function Test-BuilderBusy {
+    $open = Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe' OR Name = 'pwsh.exe'" -ErrorAction SilentlyContinue | Where-Object { $_.CommandLine -like '*watch.ps1*' }
+    if (-not $open) { return $false }
+    try { $status = Get-Content '.sync\status.json' -Raw -ErrorAction Stop | ConvertFrom-Json } catch { return $true }   # being written right now
+    if ($status.state -eq 'building') { return $true }
+    # "built" is written before the release version is made. That one is done when release.txt has the same stamp.
+    if ($status.state -eq 'built') { return "$(Get-Content '.sync\release.txt' -ErrorAction SilentlyContinue)" -notlike "*,$($status.stamp),*" }
+    return $false
+}
+function Test-InUse($path) {
+    if (-not (Test-Path $path)) { return $false }
+    try { $f = [IO.File]::Open($path, 'Open', 'ReadWrite', 'None'); $f.Close(); return $false } catch { return $true }
+}
+if (Test-BuilderBusy) {
+    Write-Host 'The builder window is still working. Waiting for it to finish, which can take a few minutes.' -ForegroundColor Yellow
+    while (Test-BuilderBusy) { Start-Sleep 5 }
+}
+$shared = Join-Path $root 'app\build\intermediates\compile_and_runtime_not_namespaced_r_class_jar\release\processReleaseResources\R.jar'
+if (Test-InUse $shared) {
+    Write-Host 'A background helper from an earlier build is still holding a file. It has to stop first.' -ForegroundColor Yellow
+    Read-Host 'Press Enter to stop it. If another Android project is building right now, let that finish first' | Out-Null
+    & "$root\gradlew.bat" '--stop' | Out-Null
+    Start-Sleep 5
+    if (Test-InUse $shared) { Stop-With 'The file is still in use. Close Android Studio and the builder window, then run this again.' }
+}
+
 # The key
 if (-not (Test-Path $key)) {
     Write-Host 'There is no signing key yet, so this will make one.' -ForegroundColor Yellow

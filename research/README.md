@@ -17,6 +17,8 @@ There are two parts. **The main study uses simulated people**, and anything writ
 | `forgetful.py` | The same simulated people, forgetting to log some periods |
 | `first-run/`, `engine-2/` | Results from earlier versions of the maths |
 | `paper.md`, `paper-sources.md`, `figures/` | The report, and the file behind each number |
+| `plan-new-real-data.md`, `results-new-women.md` | Engine 3 on 1,665 women it had never seen: the plan and the results |
+| `new_women.py`, `report_new_women.py` | Prepare and score those two files. The files themselves stay outside the repository |
 | `plan-mcphases.md`, `frozen-v3.txt`, `outside-columns.txt` | The next test: its plan, the frozen version, and column names to fill in |
 | `sensitivity.py`, `why_wide.py`, `hidden.py` | Extra checks asked for in review: other kinds of PMOS cycles, why ranges are too wide, forgotten periods |
 | `data/` | The cycles and every prediction (not in git, about 24 MB) |

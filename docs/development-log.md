@@ -69,3 +69,9 @@ Times are Indian time. Only what was really measured.
 | 10:12 to 10:28 | Website | A front page and four reading pages in `website/` | Checked in Chrome's engine only |
 | About 10:41 | **First public release, 2.0.0-beta2** | On GitHub as a pre-release. The downloaded app is the same file that was tested | Archived on Zenodo as `10.5281/zenodo.25589421` |
 | About 10:51 | oryvi.space pointed at the new website | The addresses are right in public DNS | The HTTPS certificate was still being made at 10:58 |
+| 17:10 | Beta 3 started, from the first feedback on Reddit | A long cycle now says how far past the range it is, and the daily chances are one tap away. 132 core tests pass, the frozen files are unchanged | Not built or tried on a phone yet |
+| 17:18 to 17:35 | 680 other starting mixes tried on simulated people | Very small gains. One group went over the limit set beforehand, and the 159 real women did slightly worse | Engine 3 stays. See `research/tuning.md` |
+| 17:32 to 17:42 | Engine 3 tested on 1,665 women it had never seen, from two public files (Utah and Marquette) | 87.5% and 89.4% inside the range, and closer than a 6-cycle average in both. A new mix was tried and not used | See `research/results-new-women.md`. The files aren't in the repository |
+| 18:09 to 18:23 | First build of beta 3 on the laptop failed, then passed | One import was missing in `HomeScreen.kt`. Fixed | Not tried on a phone yet |
+| 18:29 to 18:40 | Signed beta 3 made, on the second try | The builder and `Make Beta` had used the same files at once. `Make Beta` now waits its turn | |
+| 18:41 to 18:53 | The signed beta 3 on the Galaxy A51 | **18 of 18 passed**, 60 random taps, no crash or freeze | Installed over beta2. The new home screen texts still need the full walk on the phone |

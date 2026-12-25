@@ -184,7 +184,7 @@ class AppTest {
     @Test fun homeKnowsYou() {
         var d = history(25, gaps = listOf(28, 29, 27, 28, 30, 28, 27, 28)); val starts = CycleEngine.pastCycles(d, today).map { it.start.plusDays(it.length.toLong()) }
         for (s in starts) for (b in 2L..4L) d = d.withLog(s.minusDays(b), DayLog(symptoms = setOf("Headache"), mood = "Tired"))
-        open(d, Prefs(onboarded = true, name = "Asha")); see(", Asha"); see("in 100"); picture("home-numbers")
+        open(d, Prefs(onboarded = true, name = "Asha", dayChances = true)); see(", Asha"); see("in 100"); picture("home-numbers")
         tap("Tired"); see("came around this time"); picture("home-reply"); ui.onNodeWithText("Around now, for you").performScrollTo(); picture("home-usual")
         tab("Patterns"); see("days in a usual cycle"); picture("patterns-numbers"); ui.onNodeWithText("How Oryvi has done").performScrollTo(); picture("patterns-guesses")
         plus(); see("Flow"); picture("log-faces")
@@ -357,11 +357,19 @@ class AppTest {
         }
         return d.copy(logs = d.logs.filterKeys { !it.isAfter(today) })
     }
+    /** The answer comes first. The chart opens with one tap, and is still open next time. */
+    @Test fun chancesAreOneTapDeeper() {
+        fun shown(t: String) = ui.onAllNodesWithText(t, substring = true).fetchSemanticsNodes().isNotEmpty()
+        open(history(12)); see("See the chance for each day"); assertFalse(shown("in 100 chance")); picture("home-closed")
+        tap("See the chance for each day"); see("in 100 chance"); picture("home-chances"); ui.waitUntil(5_000) { Store(context).load().prefs.dayChances }
+        scenario?.close(); open(history(12), Prefs(onboarded = true, dayChances = true)); see("in 100 chance")
+        tap("Hide the chance for each day"); ui.waitUntil(5_000) { !shown("in 100 chance") && !Store(context).load().prefs.dayChances }
+    }
     /** Nobody whose cycles vary should read that they're late. */
     @Test fun neverCalledLateWhenCyclesVary() {
         val said = listOf("later than usual", "Expected around", "Your usual range ended")
         fun shown(t: String) = ui.onAllNodesWithText(t, substring = true).fetchSemanticsNodes().isNotEmpty()
-        open(history(50, CycleSettings(conditions = setOf(Condition.Pmos)), listOf(38, 45, 33, 41, 36))); see("a longer cycle this time"); for (t in said) assertFalse(t, shown(t)); picture("home-varies")
+        open(history(50, CycleSettings(conditions = setOf(Condition.Pmos)), listOf(38, 45, 33, 41, 36))); see("a longer cycle this time"); see("past your usual range"); for (t in said) assertFalse(t, shown(t)); picture("home-varies")
         scenario?.close(); open(history(40)); see("later than usual")
     }
     @Test fun oneThingAcrossTheCalendar() {

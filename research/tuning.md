@@ -93,3 +93,33 @@ Chosen on seed 101, checked on 2,000 new people per group (a fresh set, seed 404
 The one cost is for people with PMOS who haven't told the app: their score gets about 0.2% worse. A higher starting guess for forgotten periods (10% or 15% instead of 5%) scored slightly better, but it wrongly doubted more real cycles, so it wasn't used.
 
 **Correction, 24 December 2026, 09:19.** The "1 in 5 forgotten" columns above compare the final version with the *old* way of spotting two cycles (is the gap near twice the average?), and include first predictions. They don't show that counting doubtful gaps for less helps by itself. Repeated on the real women with 20 random hidings instead of one, after at least 1 logged cycle (`hidden.py`): old rule 2.37 days average miss and 10.9 days wide, new rule used as all or nothing 2.20 and 9.5, new rule with doubtful gaps counting for less 2.20 and 9.5. So the gain comes from the better way of spotting two cycles.
+
+## A search for better starting mixes (tried, not used)
+
+24 December 2026, 17:18. The question was whether the starting mixes for people who told the app something could be better without changing any other part of engine 3. Simulated people only.
+
+- Tried 260 mixes for people who chose PMOS, on 700 simulated people in each of 8 versions of PMOS, and 200 for people who said their cycles vary.
+- The rule was set before looking: the lowest average score, at least 80% inside for PMOS as published, and no version more than 0.15 worse than engine 3.
+- Only the winner was then scored on 2,500 new people in each version.
+
+| New people | Engine 3 | Best new mix | Change |
+|---|---|---|---|
+| Told PMOS, average of 8 versions | 34.91 | 34.63 | -0.28 |
+| ...cycles as steady as everyone's | 21.81 | 20.24 | -1.57 |
+| ...more odd cycles than published | 37.74 | 37.93 | **+0.19** |
+| ...as published | 36.55 | 36.62 | +0.07 |
+| Told "my cycles vary", irregular | 32.72 | 32.73 | +0.01 |
+| Told "my cycles vary", PMOS as published | 37.34 | 37.09 | -0.25 |
+
+**Not used.** The PMOS winner broke the 0.15 limit on new people, in one version. The one clear gain is for people with PMOS whose cycles are steady: after 6 cycles their range would go from 17.1 to 12.9 days, with 89.7% inside. How common that is can't be learned from simulated people, so the next step is real cycles from women with PMOS or irregular cycles.
+
+**For people who told the app nothing.** 220 mixes were tried, with a limit of 0.03 worse for typical cycles. The winner did better on new simulated people, but not on the real women, so it isn't used either.
+
+| New people | Engine 3 | Best new mix | Change |
+|---|---|---|---|
+| Typical | 18.20 | 18.23 | +0.03 |
+| Irregular | 33.74 | 33.59 | -0.15 |
+| PMOS as published | 39.03 | 38.74 | -0.29 |
+| **Real women (159, 1,649 cycles)** | 11.11 | 11.21 | **+0.10** |
+
+These scores include the first prediction, before any cycle is logged. What this shows: the starting mixes are close to as good as simulated people can make them. Better predictions now need more real cycles.

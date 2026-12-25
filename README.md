@@ -165,9 +165,9 @@ Updates don't come by themselves for now. Install a newer version over the old o
 Each release lists a SHA-256 fingerprint. Yours should match it exactly.
 
 ```
-certutil -hashfile Oryvi-2.0.0-beta2.apk SHA256      # Windows
-sha256sum Oryvi-2.0.0-beta2.apk                      # Linux
-shasum -a 256 Oryvi-2.0.0-beta2.apk                  # Mac
+certutil -hashfile Oryvi-2.0.0-beta3.apk SHA256      # Windows
+sha256sum Oryvi-2.0.0-beta3.apk                      # Linux
+shasum -a 256 Oryvi-2.0.0-beta3.apk                  # Mac
 ```
 
 </details>
@@ -216,9 +216,9 @@ The app lands in `app/build/outputs/apk/debug/`. It's Kotlin and Jetpack Compose
 
 ## Citing it
 
-> Raj, S. (2026). *Oryvi: an offline period tracker that shows honest ranges* (2.0.0-beta2). Zenodo. https://doi.org/10.5281/zenodo.25589421
+> Raj, S. (2026). *Oryvi: an offline period tracker that shows honest ranges* (2.0.0-beta3). Zenodo. https://doi.org/10.5281/zenodo.25589420
 
-To cite every version at once, use [10.5281/zenodo.25589420](https://doi.org/10.5281/zenodo.25589420). It always opens the newest.
+That link covers every version and always opens the newest. Each version also has its own link there.
 
 ## Licence
 
