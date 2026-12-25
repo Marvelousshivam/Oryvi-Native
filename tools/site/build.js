@@ -8,8 +8,10 @@ import { marked } from 'marked';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = f => readFileSync(root + f, 'utf8').replace(/\r\n/g, '\n');
 const GH = 'https://github.com/Marvelousshivam/Oryvi-Native';
+const SITE = 'https://oryvi.space/';
+const made = [''];   // The front page, then every page made here. They all go in the sitemap.
 
-const page = (file, title, about, body) => writeFileSync(root + 'website/' + file, `<!doctype html>
+const page = (file, title, about, body) => made.push(file) && writeFileSync(root + 'website/' + file, `<!doctype html>
 <!-- Made by tools/site/build.js. Change the source file, not this one. -->
 <html lang="en">
 <head>
@@ -20,8 +22,15 @@ const page = (file, title, about, body) => writeFileSync(root + 'website/' + fil
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#F3EEF8">
-<link rel="canonical" href="https://oryvi.space/${file}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Oryvi">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${about}">
+<meta property="og:url" content="${SITE}${file}">
+<meta property="og:image" content="${SITE}img/share.png">
+<link rel="canonical" href="${SITE}${file}">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon.png" type="image/png" sizes="512x512">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="reading">
@@ -81,4 +90,10 @@ page('report.html', 'Honest ranges: the full report', 'An offline period predict
 // ---------- Privacy and changes ----------
 page('privacy.html', 'Oryvi privacy policy', 'Oryvi does not collect anything about you. It has no internet permission.', `<article class="paper">\n${html(read('PRIVACY.md'), '').replace('<code>CHANGELOG.md</code>', '<a href="changes.html">the list of changes</a>')}</article>`);
 page('changes.html', 'What changed in Oryvi', 'Every version of Oryvi, and what is not proven yet.', `<article class="paper">\n${html(read('CHANGELOG.md'), '')}</article>`);
-console.log(`Made 4 pages, with ${math.length} formulas.`);
+// ---------- For search engines ----------
+writeFileSync(root + 'website/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${made.map(f => `  <url><loc>${SITE}${f}</loc></url>`).join('\n')}
+</urlset>
+`);
+console.log(`Made ${made.length - 1} pages and the sitemap, with ${math.length} formulas.`);

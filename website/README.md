@@ -8,6 +8,8 @@ A front page and four reading pages, with no libraries, no cookies and no reques
 | `research.html` | What we tested and what we got wrong. Written in `tools/site/research.html` |
 | `report.html` | The full report, made from `research/paper.md` |
 | `privacy.html`, `changes.html` | Made from `PRIVACY.md` and `CHANGELOG.md` |
+| `sitemap.xml` | The list of pages for search engines. The same script makes it |
+| `robots.txt` | Lets search engines read everything except the email pictures |
 | `style.css` | Colours and type, taken from the app |
 | `site.js` | The lotus and its ring of days, drawn the way the app draws them |
 | `img/` | Screens from the app's own phone tests. **Everyone in them is made up** |

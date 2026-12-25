@@ -4,19 +4,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oryvi, a period tracker that tells you how sure it is</title>
-<meta name="description" content="A free, open source period tracker for Android. It shows your next period as a range with a chance for each day, and it has no internet permission.">
+<title>Oryvi: a private, open source period tracker for Android</title>
+<meta name="description" content="A free period tracker that works offline and tells you how sure it is. No account, no ads, no internet permission. Settings for PCOS and irregular cycles.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1B1230">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oryvi">
+<meta property="og:url" content="https://oryvi.space/">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Oryvi, a period tracker that tells you how sure it is">
 <meta property="og:description" content="Your next period as a range, with a chance for each day. No account, no internet permission.">
 <meta property="og:image" content="https://oryvi.space/img/share.png">
 <link rel="canonical" href="https://oryvi.space/">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="fonts/poppins-light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<!-- Facts about the app for search engines. It is data, not a script. No ratings: there are none yet. -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://oryvi.space/#site",
+   "name": "Oryvi",
+   "url": "https://oryvi.space/"
+  },
+  {
+   "@type": "MobileApplication",
+   "name": "Oryvi",
+   "url": "https://oryvi.space/",
+   "description": "A free, open source period tracker for Android that works offline and shows your next period as a range, with a chance for each day.",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Android 8.0 or later",
+   "inLanguage": [
+    "en",
+    "hi",
+    "bn",
+    "mr",
+    "es",
+    "pt",
+    "fr",
+    "de"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "image": "https://oryvi.space/img/icon.png",
+   "screenshot": "https://oryvi.space/img/day-15.webp",
+   "downloadUrl": "https://github.com/Marvelousshivam/Oryvi-Native/releases",
+   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "author": {
+    "@type": "Person",
+    "name": "Shivam Raj"
+   },
+   "sameAs": [
+    "https://github.com/Marvelousshivam/Oryvi-Native",
+    "https://doi.org/10.5281/zenodo.25589420"
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -43,7 +98,7 @@
       <a class="btn if-no" href="https://github.com/Marvelousshivam/Oryvi-Native">See it on GitHub</a>
       <a class="quiet" href="#month">Scroll through a month</a>
     </p>
-    <p class="small if-no">For Android 8 and later. The first beta is being tested and will appear on GitHub.</p>
+    <p class="small if-no">For Android 8 and later. The download is paused for now.</p>
     <p class="small if-yes">For Android 8 and later. This is a beta, so keep your dates somewhere else too.</p>
   </div>
   <div class="pond" id="pond">
