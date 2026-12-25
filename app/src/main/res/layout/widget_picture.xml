@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget" android:layout_width="match_parent" android:layout_height="match_parent">
+    <!-- One picture for day and one for night. The styles show the right one, even when the phone changes over by itself. -->
+    <ImageView android:id="@+id/widget_day" style="@style/WidgetDay" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+    <ImageView android:id="@+id/widget_night" style="@style/WidgetNight" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+    <!-- Lies over the faces and the plus. Its padding matches MOOD_EDGE in WidgetArt.kt. -->
+    <LinearLayout android:id="@+id/widget_taps" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:paddingHorizontal="12dp" android:visibility="gone">
+        <FrameLayout android:id="@+id/widget_tap0" style="@style/WidgetTap" />
+        <FrameLayout android:id="@+id/widget_tap1" style="@style/WidgetTap" />
+        <FrameLayout android:id="@+id/widget_tap2" style="@style/WidgetTap" />
+        <FrameLayout android:id="@+id/widget_tap3" style="@style/WidgetTap" />
+        <FrameLayout android:id="@+id/widget_tap4" style="@style/WidgetTap" />
+    </LinearLayout>
+</FrameLayout>

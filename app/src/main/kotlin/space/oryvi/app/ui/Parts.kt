@@ -26,7 +26,6 @@ import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -45,11 +44,13 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import space.oryvi.core.DateRange
 import java.time.LocalDate
 import space.oryvi.app.tr
@@ -104,7 +105,7 @@ fun SwitchRow(title: String, detail: String?, on: Boolean, inset: Dp = 18.dp, ch
             Text(title, style = MaterialTheme.typography.titleMedium)
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Switch(on, null)
+        BeadSwitch(on)
     }
 }
 
@@ -113,7 +114,7 @@ fun StepRow(title: String, value: Int, range: IntRange, show: (Int) -> String, c
     Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
         FilledTonalIconButton({ change(value - 1) }, Modifier.semantics { contentDescription = tr("{0}, less", title) }, enabled = value > range.first) { Text("−") }
-        Text(show(value), Modifier.widthIn(min = 76.dp), textAlign = TextAlign.Center)
+        Text(show(value), Modifier.widthIn(min = 76.dp), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Light, fontSize = 18.sp), textAlign = TextAlign.Center)
         FilledTonalIconButton({ change(value + 1) }, Modifier.semantics { contentDescription = tr("{0}, more", title) }, enabled = value < range.last) { Text("+") }
     }
 }

@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Oryvi</string>
+    <string name="widget_pond">Lotus</string>
+    <string name="widget_ring">Ring of days</string>
+    <string name="widget_ahead">Days ahead</string>
+    <string name="widget_mood">Mood</string>
+    <string name="widget_log">Log today</string>
     <color name="pond">#1B1230</color>
     <color name="window">#F3EEF8</color>
     <style name="Theme.Oryvi" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/window</item>
+    </style>
+    <!-- Swapped at night, in values-night. -->
+    <style name="WidgetDay"><item name="android:visibility">visible</item></style>
+    <style name="WidgetNight"><item name="android:visibility">gone</item></style>
+    <style name="WidgetTap">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
     </style>
 </resources>

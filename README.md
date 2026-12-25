@@ -21,6 +21,7 @@
 
 <p align="center">
   <a href="#one-month-five-days-of-it">See it</a> ·
+  <a href="#on-your-home-screen">Widgets</a> ·
   <a href="#what-it-does">What it does</a> ·
   <a href="#how-sure-is-it-really">How sure is it?</a> ·
   <a href="#privacy">Privacy</a> ·
@@ -41,18 +42,18 @@ Many period trackers circle one date. Bodies aren't clocks, so that date is ofte
 The lotus is a reading, not a decoration. It's a closed bud during your period and fully open around ovulation. Every bead is a day, and you can drag the ring to turn it.
 
 <p align="center">
-  <img src="docs/images/readme/day-3.webp" width="150" alt="Day 3. The lotus is a closed bud. Next period likely 17 to 21 January.">
+  <img src="docs/images/readme/day-3.webp" width="150" alt="Day 3. The lotus is a closed bud. Next period likely 18 to 22 January.">
   <img src="docs/images/readme/day-10.webp" width="150" alt="Day 10. Next period in 16 to 25 days, marked as an early guess.">
   <img src="docs/images/readme/day-15.webp" width="150" alt="Day 15, around ovulation. The lotus is fully open. Next period in 12 to 16 days.">
   <img src="docs/images/readme/day-26.webp" width="150" alt="Day 26. Tired is chosen, and the app says it came around this time in 6 of 6 earlier cycles.">
-  <img src="docs/images/readme/day-29.webp" width="150" alt="Day 29. Your period could start any day, with a 38 in 100 chance today.">
+  <img src="docs/images/readme/day-29.webp" width="150" alt="Day 29. Your period could start any day, most likely by 27 December.">
 </p>
 
 - **Day 3:** your period has only just come, and there's already a range for the next one.
 - **Day 10:** new here? Then the range is wide, and Oryvi says it's an early guess.
 - **Day 15:** fully open.
 - **Day 26:** tap Tired, and it tells you that tired came around now in 6 of 6 earlier cycles.
-- **Day 29:** any day now. Today has a 38 in 100 chance.
+- **Day 29:** any day now, most likely by the 27th. The chance for each day is one tap away.
 
 Everyone on these screens is made up.
 
@@ -66,6 +67,12 @@ Everyone on these screens is made up.
 
 **If your cycles vary, Oryvi never tells you that you're late.** On day 51 it says "a longer cycle this time", keeps counting, and tells you what can stretch a cycle.
 
+## On your home screen
+
+<p align="center"><img src="docs/images/readme/widgets.webp" width="760" alt="The widgets. The lotus with day 14 and the likely dates. A ring of days around the number 24. A quiet widget that shows only the number 14. The days ahead, with bigger beads on the likelier days. A row of moods. A lily pad with a plus."></p>
+
+Five widgets, and they start out quiet: only a number, like the one at the top right. The lotus, colours and dates appear when you switch on "Show more on widgets", and never while Oryvi is locked. Add them from Settings, under Look and language.
+
 ## What it does
 
 | Oryvi… | |
@@ -74,6 +81,7 @@ Everyone on these screens is made up.
 | **learns you** | From your last 24 cycles. It notices when you probably forgot to log a period |
 | **fits real cycles** | Settings for PMOS, irregular cycles, perimenopause, birth control and the teenage years |
 | **logs** | Flow, mood, pain, symptoms, notes, temperature and ovulation tests. Add symptoms of your own |
+| **sits on your home screen** | The lotus, a ring of days, the days ahead, a row of moods, and a pad that opens today's log |
 | **finds patterns** | "Headache came in the week before your period in 4 of your last 5 cycles." It stays quiet until there's enough behind it |
 | **reminds you** | Before a period, before your usual symptoms, for medicines, to restock supplies, and to change a pad or tampon |
 | **explains** | 14 health pages, each with its sources. They're stored in the app, so nobody can tell what you read. They also print as leaflets |
@@ -82,11 +90,15 @@ Everyone on these screens is made up.
 | **reads your watch** | Steps, sleep, heart rate and temperature through Health Connect, only if you turn it on. It never writes there |
 
 <p align="center">
-  <img src="docs/images/readme/log.webp" width="150" alt="Logging a day: flow, mood faces and symptoms">
-  <img src="docs/images/readme/calendar.webp" width="150" alt="Calendar with cramps marked on the two days before a period">
-  <img src="docs/images/readme/patterns.webp" width="150" alt="Past cycles, and how many periods came inside the range">
-  <img src="docs/images/readme/health.webp" width="150" alt="The list of health pages">
-  <img src="docs/images/readme/night.webp" width="150" alt="The home screen in dark mode">
+  <img src="docs/images/readme/log.webp" width="190" alt="Logging a day: flow, mood faces and symptoms">
+  <img src="docs/images/readme/calendar.webp" width="190" alt="Calendar with cramps marked on the two days before a period">
+  <img src="docs/images/readme/patterns.webp" width="190" alt="Your patterns: 31 days in a usual cycle, and a string of beads for each of the last six cycles">
+  <img src="docs/images/readme/moods.webp" width="190" alt="Moods through the cycle: mostly tired during a period, happy before ovulation, irritable after it">
+  <br>
+  <img src="docs/images/readme/health.webp" width="190" alt="The list of health pages, each with its own small drawing on a lily pad">
+  <img src="docs/images/readme/settings.webp" width="190" alt="Settings as six lily pads, each with a bead that shows whether it is set up">
+  <img src="docs/images/readme/shelf.webp" width="190" alt="The widget shelf: lotus, ring of days, log today and days ahead">
+  <img src="docs/images/readme/night.webp" width="190" alt="Patterns in dark mode">
 </p>
 
 **It speaks** English, हिन्दी, বাংলা, मराठी, Español, Português, Français and Deutsch.
@@ -165,9 +177,9 @@ Updates don't come by themselves for now. Install a newer version over the old o
 Each release lists a SHA-256 fingerprint. Yours should match it exactly.
 
 ```
-certutil -hashfile Oryvi-2.0.0-beta3.apk SHA256      # Windows
-sha256sum Oryvi-2.0.0-beta3.apk                      # Linux
-shasum -a 256 Oryvi-2.0.0-beta3.apk                  # Mac
+certutil -hashfile Oryvi-2.0.0-beta5.apk SHA256      # Windows
+sha256sum Oryvi-2.0.0-beta5.apk                      # Linux
+shasum -a 256 Oryvi-2.0.0-beta5.apk                  # Mac
 ```
 
 </details>
@@ -216,7 +228,7 @@ The app lands in `app/build/outputs/apk/debug/`. It's Kotlin and Jetpack Compose
 
 ## Citing it
 
-> Raj, S. (2026). *Oryvi: an offline period tracker that shows honest ranges* (2.0.0-beta3). Zenodo. https://doi.org/10.5281/zenodo.25589420
+> Raj, S. (2026). *Oryvi: an offline period tracker that shows honest ranges* (2.0.0-beta5). Zenodo. https://doi.org/10.5281/zenodo.25589420
 
 That link covers every version and always opens the newest. Each version also has its own link there.
 

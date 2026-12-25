@@ -13,6 +13,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import space.oryvi.app.R
+import space.oryvi.app.ink
 import space.oryvi.core.Phase
 
 private val Poppins = FontFamily(
@@ -48,6 +49,8 @@ private val Night = darkColorScheme(
     surfaceContainerLow = Color(0xFF241A3C), surfaceContainer = Color(0xFF241A3C), surfaceContainerHigh = Color(0xFF2D2148),
     surfaceContainerHighest = Color(0xFF2D2148),
     secondaryContainer = Color(0xFF44305F), onSecondaryContainer = Color(0xFFF3ECF8),
+    // Material's clock would use its own purple and pink.
+    primaryContainer = Color(0xFF44305F), onPrimaryContainer = Color(0xFFF3ECF8), tertiaryContainer = Color(0xFF44305F), onTertiaryContainer = Color(0xFFF3ECF8),
     outline = Color(0xFF7A6B92), outlineVariant = Color(0xFF41335C), error = Color(0xFFFFB3AE),
 )
 private val Day = lightColorScheme(
@@ -58,6 +61,7 @@ private val Day = lightColorScheme(
     surfaceContainerLow = Color(0xFFFBF8FD), surfaceContainer = Color(0xFFFBF8FD), surfaceContainerHigh = Color(0xFFFBF8FD),
     surfaceContainerHighest = Color(0xFFE5DBEF),
     secondaryContainer = Color(0xFFE6D0E6), onSecondaryContainer = Color(0xFF2A1636),
+    primaryContainer = Color(0xFFE6D0E6), onPrimaryContainer = Color(0xFF2A1636), tertiaryContainer = Color(0xFFE6D0E6), onTertiaryContainer = Color(0xFF2A1636),
     outline = Color(0xFF8C7C9B), outlineVariant = Color(0xFFD3C6DF), error = Color(0xFFAB2D38),
 )
 
@@ -65,13 +69,4 @@ private val Day = lightColorScheme(
 fun OryviTheme(content: @Composable () -> Unit) =
     MaterialTheme(colorScheme = if (isSystemInDarkTheme()) Night else Day, typography = type, content = content)
 
-val Phase.color: Color
-    get() = when (this) {
-        Phase.Menstrual -> Color(0xFFE56B93)
-        Phase.Follicular -> Color(0xFF3FB98A)
-        Phase.Ovulation -> Color(0xFFF0B43C)
-        Phase.EarlyLuteal -> Color(0xFFA78BFA)
-        Phase.LateLuteal -> Color(0xFF7F8BF2)
-        Phase.Late -> Color(0xFFC58BB4)
-        Phase.Between -> Color(0xFF8FA3C8)
-    }
+val Phase.color: Color get() = Color(ink)

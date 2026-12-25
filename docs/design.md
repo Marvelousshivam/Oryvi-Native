@@ -139,7 +139,7 @@ Long silence used to say "Day 101", which looked like a fault to the first perso
 Cards that come and go: the period kit (from 5 days before the earliest likely day), "Remind me to change in" (bleeding days only), at most one health note, and one page worth reading.
 
 ### Health pages
-One list, one page at a time, over the whole screen. What needs help straight away comes first, in its own colour. Then plain facts, then "Talk to a doctor if", then "Pass it on" (share or save a leaflet), then sources. They never say what someone has.
+Every page is a lily pad with its own small drawing, in the list and at the top of the page. Pages that fit what someone has told Oryvi come first under "For you", a little larger. The box about seeing a doctor is warm peach, not red: it's a hand on the shoulder, not an alarm. One page at a time, over the whole screen. What needs help straight away comes first, in its own colour. Then plain facts, then "Talk to a doctor if", then "Pass it on" (share or save a leaflet), then sources. They never say what someone has.
 
 ### Logging sheet
 Flow, mood, symptoms, pain, medicine, note, Save. Pain stays grey and empty until it's touched, so an untouched slider is never saved as "no pain". Flow is a vessel that fills from the left as you drag or tap. Tracked symptoms come first; the rest sit behind "Show all".
@@ -152,18 +152,39 @@ Moods are faces drawn for Oryvi, four to a row. The chosen one grows a little an
 Filled circle for bleeding (stronger means heavier), dashed ring for predicted, pale gold for the fertile estimate, dot for notes. Tapping a day opens its details right under that week.
 
 ### Patterns
-Three large numbers first: usual cycle, shortest and longest, days of bleeding. Then past cycles as bars, bleeding in pink at the start. Tap one to leave it out of predictions. Below that: each past prediction as a bar with a dot where the period really came (open when it missed), symptoms that keep coming back (one dot per cycle), and the PDF for a doctor. It stays silent rather than guess: a symptom needs at least 3 cycles before it's mentioned.
+Three numbers first, each on its own lily pad: usual cycle, shortest and longest, days of bleeding. Then **Your year**: one string per cycle, one bead per day, bleeding in pink, so a long cycle is simply a longer string. The cycle running now is at the top and ends in a ringed bead, today. Tap a string to leave that cycle out of predictions, and its beads turn hollow.
+
+Below that: each past prediction as a row of beads with a pink one where the period really came (open when it missed), symptoms that keep coming back with a small ring that lights up when in the cycle they come, the mood that came up most in each part of the cycle as a large face, and the PDF for a doctor. It stays silent rather than guess: a symptom needs at least 3 cycles before it's mentioned.
 
 "Your body through the cycle" puts three of the person's own averages side by side: period, before ovulation, after ovulation. No arrows, no colours for better or worse, and a line saying small differences are often chance.
 
 ### Marking a period
 "Mark period days" under the calendar turns every past day into an outlined circle. The first tap fills in a whole period, later taps add or remove one day, and nothing is saved until Save.
 
-### Widget
-Only the day number, on a plain dark tile. Words are off until switched on in Settings, and always off while the app lock is on.
+### Widgets
+Five of them, drawn by the same rules as the app, in warm light by day and deep water by night. The phone lists them by plain names (Lotus, Ring of days, Days ahead, Mood, Log today), because that list is easy to read over someone's shoulder.
+
+| Widget | Says | Until "Show more on widgets" is on, or while Oryvi is locked |
+|---|---|---|
+| Lotus | How open the lotus is today, the ring, the next dates | The number, with a pad where the lotus would be and beads in one colour |
+| Ring of days | Today's number inside the cycle, phases in colour | The number, beads in one colour |
+| Days ahead | One bead for each day to come. The bigger the bead, the likelier the day | The number over a plain string of beads |
+| Mood | Four faces and a **+**. A tap opens today's log with that face chosen | The same, without showing what was chosen today |
+| Log today | A pad with a **+** | The same |
+
+- **A tap on a face doesn't save by itself.** The log opens and waits for Save, so a pocket can't log a mood, and the app lock still counts.
+- With "Show more" off, the lotus isn't drawn at all: an open lotus would tell anyone who knows Oryvi where in the cycle someone is.
+- Settings, Look and language, shows all five with made-up days. Tapping one asks the phone to add it.
+- Text grows with the phone's text size up to 130%, and screen readers get a sentence instead of a picture.
 
 ### Settings
-Your cycle, About you (every setup answer), Privacy, Backup, Reminders, Display, Delete everything.
+The same pond, seen from above. Six lily pads, one topic each: Your cycle, Reminders, Medicine and kit, Body signs, Privacy and backup, Look and language. Under each one is how things stand, with a bead: filled when it's set up, open when it isn't. Tapping a pad opens its page, with the same pad larger at the top.
+
+- **No flowers here.** The lotus is a reading, so Settings borrows the rest of the pond: pads, ripples, beads and the wave.
+- "Your cycle" draws the ring of days from what the person said, bleeding in pink. Open beads mean nobody has said yet.
+- Switches fill like the flow vessel and carry one bead. How early a reminder comes is chosen by tapping one of seven beads.
+- Every question and form uses the same sheet as logging. Only short yes-or-no decisions use a pop-up.
+- Above 130% text size, each pad gets its own line with the words beside it.
 
 ### On its side
 Home splits in two: pond on the left, cards on the right. Everything else keeps to a column of 560 so lines stay readable.
@@ -187,6 +208,8 @@ Home splits in two: pond on the left, cards on the right. Everything else keeps 
 | Flow filling | Low, bouncy spring with a wave | Makes a dull task pleasant |
 | Chip chosen | Small spring from 95% to 100% | Confirms the tap |
 | Pill tab | Name slides open with a soft spring | Shows where you are |
+| Lily pads | Rise and fall with the pond's 14-second loop. A finger pushes one down and sends a ripple out | The same water as home |
+| Switch | Fills like the flow vessel, 300 ms | Says it's on without reading |
 | Cycle bars | Grow from the left once, 600 ms | Draws the eye to length |
 | Calendar day | Expands in place | Keeps the month in view |
 

@@ -12,6 +12,7 @@ import androidx.compose.ui.test.FontScale
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.performTextReplacement
@@ -37,6 +38,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -80,6 +82,9 @@ class AppTest {
     private fun tab(name: String) {
         ui.onNode(hasContentDescription(name).or(hasText(name)).and(isSelectable())).performClick(); ui.waitForIdle()
     }
+    /** Settings is a pond with a pad for each topic. */
+    private fun pad(topic: String) { tab("Settings"); tap(topic); ui.waitUntil(5_000) { ui.onAllNodes(hasContentDescription("Back")).fetchSemanticsNodes().isNotEmpty() } }
+    private fun back() { press(ui.onNode(hasContentDescription("Back"))) }
     private fun picture(name: String) {
         ui.waitForIdle(); Thread.sleep(700)
         val dir = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir") ?: return
@@ -168,7 +173,7 @@ class AppTest {
         val from = today.minusDays(158); val r = java.util.Random(5)
         d = d.copy(body = (0L..157L).associate { i -> from.plusDays(i).let { day -> day to Body(7000 + r.nextInt(3000), 400 + r.nextInt(80), 58 + (if (i % 28 in 14..27) 3 else 0) + r.nextInt(3), (if (i % 28 in 14..27) .25 else -.1) + r.nextInt(5) / 100.0) } })
         open(d); tab("Patterns"); ui.onNode(hasText("Your body through the cycle")).performScrollTo(); see("Resting heart rate"); picture("patterns-body")
-        tab("Settings"); ui.onNode(hasText("Signs and health data")).performScrollTo(); ui.onNode(hasText("Find past periods in Health Connect").or(hasText("Health Connect isn't", substring = true))).performScrollTo(); picture("settings-health")
+        pad("Body signs"); ui.onNode(hasText("Find past periods in Health Connect").or(hasText("Health Connect isn't", substring = true))).performScrollTo(); picture("settings-health")
         if (ui.onAllNodesWithText("Read from Health Connect").fetchSemanticsNodes().isNotEmpty()) { tap("Read from Health Connect"); see("Android asks next"); picture("settings-health-why"); tap("Cancel") }
     }
     @Test fun markAWholePeriodInOneTap() {
@@ -199,8 +204,8 @@ class AppTest {
     @Test fun moodsAndBirthControl() {
         var d = history(20, CycleSettings(birthControl = BirthControl(Method.Ring, today.minusDays(21))))
         for (i in 0L..150L) d = today.minusDays(i).let { day -> d.withLog(day, d.draft(day).copy(mood = listOf("Calm", "Happy", "Tired", "Irritable")[((i / 7) % 4).toInt()])) }
-        open(d); see("Today: take the ring out"); picture("home-ring"); tab("Patterns"); ui.onNode(hasText("Moods through the cycle")).performScrollTo(); picture("patterns-moods")
-        tab("Settings"); tap("Patch, ring or other birth control"); see("3 weeks on"); picture("settings-birth-control"); tap("Injection"); tap("Choose a date"); picture("settings-date")
+        open(d); see("Today: take the ring out"); picture("home-ring"); tab("Patterns"); ui.onNode(hasText("From your last 6 cycles", substring = true)).performScrollTo(); ui.onNode(hasText("Learn more")).performScrollTo(); picture("patterns-moods")
+        pad("Medicine and kit"); tap("Patch, ring or other birth control"); see("3 weeks on"); picture("settings-birth-control"); tap("Injection"); tap("Choose a date"); picture("settings-date")
     }
     @Test fun whyHealthData() {
         ActivityScenario.launch(HealthWhyActivity::class.java).use { see("Why Oryvi asks for health data"); picture("health-why") }
@@ -215,6 +220,7 @@ class AppTest {
         val s = CycleSettings(age = AgeBand.From25, conditions = setOf(Condition.Pmos), kit = Kit(setOf("Pads")), medicines = listOf(Medicine("Iron", 540)), tracked = setOf("Headache", "Fatigue"))
         open(history(27, s, listOf(38, 52, 31, 44, 36)), Prefs(onboarded = true, language = Language.Hindi))
         for (name in listOf("आज", "कैलेंडर", "पैटर्न", "सेटिंग्स")) { tab(name); picture("hindi-${tabs(name)}") }
+        tap(Language.Hindi.words.getValue("Body signs"))
         ui.onNode(hasText("Health Connect में पुराने पीरियड खोजें").or(hasText("इस फ़ोन पर Health Connect", substring = true))).performScrollTo(); picture("hindi-health")
         plus(Language.Hindi); see("बहाव"); picture("hindi-log"); tap("सेव करें"); tab("पैटर्न"); tap("सेहत के पेज खोलें"); picture("hindi-learn"); tap("PMOS, जिसे PCOS भी कहते हैं"); see("यह क्या है"); picture("hindi-pmos")
     }
@@ -257,13 +263,13 @@ class AppTest {
     }
     private fun tabs(name: String) = mapOf("आज" to "today", "कैलेंडर" to "calendar", "पैटर्न" to "patterns", "सेटिंग्स" to "settings").getValue(name)
     @Test fun historyFromAnotherApp() {
-        open(OryviData()); tab("Settings"); tap("Bring history from another app")
+        open(OryviData()); pad("Privacy and backup"); tap("Bring your history from Clue, Flo or drip")
         ui.onNode(hasSetTextAction().and(hasText("Dates"))).performTextInput(listOf(12L, 40L, 69L, 97L).joinToString("\n") { today.minusDays(it).toString() }); picture("import-paste")
         tap("Check dates"); see("Found 4 periods"); picture("import-check"); tap("Add them")
         ui.waitUntil(5_000) { Store(context).load().data.logs.size == 4 }; tab("Today"); see("Day 13")
     }
     @Test fun careSettings() {
-        open(history(26, CycleSettings(medicines = listOf(Medicine("Iron", 540))))); tab("Settings"); ui.onNode(hasText("Add a medicine")).performScrollTo(); picture("settings-care")
+        open(history(26, CycleSettings(medicines = listOf(Medicine("Iron", 540))))); pad("Medicine and kit"); picture("settings-care")
         tap("Add a medicine"); picture("settings-medicine"); tap("Cancel"); tap("Period kit"); tap("Pads"); picture("settings-kit"); tap("Done")
         ui.waitUntil(5_000) { Store(context).load().data.settings.kit.items == setOf("Pads") }
     }
@@ -282,10 +288,39 @@ class AppTest {
         see("Log this day"); picture("calendar-day")
     }
     @Test fun patternsAndLeavingACycleOut() {
-        open(history(12, gaps = listOf(28, 29, 41, 28, 28))); tab("Patterns"); see("Past cycles"); see("Cramps"); picture("patterns")
-        ui.onNode(hasText("41 days", substring = true)).performScrollTo().performClick(); picture("patterns-cycle-open")
+        open(history(12, gaps = listOf(28, 29, 41, 28, 28))); tab("Patterns"); see("Your year"); see("Cramps"); picture("patterns")
+        ui.onNode(hasContentDescription("41 days", substring = true)).performScrollTo(); picture("patterns-year"); press(ui.onNode(hasContentDescription("41 days", substring = true))); picture("patterns-cycle-open")
         tap("Don't count this cycle"); see("Not counted")
         ui.waitUntil(5_000) { Store(context).load().data.settings.excluded.size == 1 }
+    }
+    /** Saves every widget as the phone draws it, with and without words, by day and by night. */
+    @Test fun widgetsDrawAndKeepQuiet() {
+        val d = history(12).let { it.withLog(today, it.draft(today).copy(mood = "Calm")) }
+        val dir = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")
+        for ((name, prefs) in listOf("open" to Prefs(widgetWords = true), "quiet" to Prefs(), "locked" to Prefs(widgetWords = true, lock = true))) for (kind in Kind.entries) {
+            val s = Widgets.sight(Saved(d, prefs), today, kind)
+            assertEquals(name == "open", s.open); if (name != "open") { assertEquals("", s.line); assertEquals("", s.title); assertNull(s.mood) }
+            for (night in listOf(false, true)) {
+                val b = Widgets.picture(context, kind, if (kind == Kind.Ring) 150f else if (kind == Kind.Log) 72f else 320f, if (kind == Kind.Pond || kind == Kind.Ring) 155f else if (kind == Kind.Log) 72f else 100f, s, night)
+                assertTrue(b.width > 50); if (dir != null) File(dir, "widget-${kind.name.lowercase()}-$name-${if (night) "night" else "day"}.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            }
+        }
+        // Nobody logged anything: still a picture, never a crash.
+        for (kind in Kind.entries) Widgets.picture(context, kind, 200f, 100f, Widgets.sight(Saved(OryviData(), Prefs(widgetWords = true)), today, kind), false)
+    }
+    @Test fun aFaceOnTheWidgetOpensTheLog() {
+        Store(context).save(Saved(history(12), Prefs(onboarded = true)))
+        scenario = ActivityScenario.launch(android.content.Intent(context, MainActivity::class.java).setAction(LogAsk.LOG).putExtra(LogAsk.MOOD, "Tired"))
+        see("Flow"); picture("widget-to-log")
+        // Nothing is saved until the person says so.
+        assertNull(Store(context).load().data.logs[today]?.mood); tap("Save")
+        ui.waitUntil(5_000) { Store(context).load().data.logs[today]?.mood == "Tired" }
+    }
+    @Test fun widgetShelf() { open(history(12)); pad("Look and language"); tap("Home screen widgets"); see("made-up days"); picture("settings-widgets"); see("Show more on widgets") }
+    /** A forgotten period makes one cycle look 111 days long. The others must still be readable next to it. */
+    @Test fun patternsWithAGap() {
+        open(history(14, gaps = listOf(28, 111, 29, 28, 30))); tab("Patterns"); see("Not counted: a period in between"); picture("patterns-gap"); scenario?.close()
+        open(history(70, CycleSettings(conditions = setOf(Condition.Pmos)), listOf(64, 48, 82, 55, 71))); tab("Patterns"); see("Your year"); picture("patterns-long")
     }
     @Test fun patternsEmpty() { open(OryviData()); tab("Patterns"); see("Your first full cycle"); picture("patterns-empty") }
     @Test fun oneTapLoggingAndOwnSymptom() {
@@ -313,9 +348,11 @@ class AppTest {
         ui.waitUntil(8_000) { Store(context).load().data.logs == data.logs }
     }
     @Test fun settingsScreens() {
-        open(history(12)); tab("Settings"); picture("settings-top")
+        open(history(12, CycleSettings(typicalCycle = 28, typicalPeriod = 5, regularity = Regularity.Regular, age = AgeBand.From25)), Prefs(onboarded = true, periodReminder = true, dailyReminder = true)); tab("Settings"); picture("settings-top"); tap("Your cycle"); picture("settings-cycle")
         tap("Right now"); see("Does any of this apply"); picture("settings-right-now"); tap("Done")
-        ui.onNode(hasText("Delete everything")).performScrollTo(); picture("settings-bottom")
+        back(); pad("Privacy and backup"); picture("settings-safe"); ui.onNode(hasText("Delete everything")).performScrollTo(); picture("settings-bottom")
+        back(); pad("Look and language"); picture("settings-look"); tap("What Oryvi calls you"); picture("settings-name"); tap("Done"); back()
+        for (topic in listOf("Reminders", "Medicine and kit", "Body signs")) { pad(topic); back(); see("Privacy and backup") }
     }
     @Test fun bigText() {
         open(history(38))
@@ -357,6 +394,28 @@ class AppTest {
         }
         return d.copy(logs = d.logs.filterKeys { !it.isAfter(today) })
     }
+    /** Everything that will be sent is on the screen first. Stops before the share sheet and the browser. */
+    @Test fun sendFeedback() {
+        fun shown(t: String) = ui.onAllNodesWithText(t, substring = true).fetchSemanticsNodes().isNotEmpty()
+        open(history(12)); tab("Settings"); ui.onNodeWithText("Check for updates").performScrollTo(); picture("settings-help"); press(ui.onNode(hasText("Send feedback").and(hasClickAction())).performScrollTo())
+        see("Sent with your message: Oryvi ${BuildConfig.VERSION_NAME}"); assertFalse(shown(android.os.Build.MODEL)); ui.onNodeWithText("Send").assertIsNotEnabled()
+        ui.onNode(hasSetTextAction()).performTextInput("The chart is blank"); ui.onNodeWithText("Send").assertIsEnabled(); Thread.sleep(1500); picture("help-typing")
+        press(ui.onNode(hasText("Add my phone model")).performScrollTo()); see(android.os.Build.MODEL); picture("help-phone"); tap("Cancel")
+        see("Check for updates")
+    }
+    /** Someone moving from another app shouldn't have to find the import by themselves. */
+    @Test fun historyDuringSetup() {
+        open(); tap("Get started"); ui.onNode(hasText("Bring your history from Clue, Flo or drip")).performScrollTo(); picture("setup-bring"); tap("Bring your history from Clue, Flo or drip")
+        ui.onNode(hasSetTextAction().and(hasText("Dates"))).performTextInput(listOf(12L, 40L, 69L, 97L).joinToString("\n") { today.minusDays(it).toString() })
+        tap("Check dates"); see("Found 4 periods"); tap("Add them"); ui.waitUntil(5_000) { Store(context).load().data.logs.size == 4 }; picture("setup-brought")
+        repeat(8) { if (ui.onAllNodesWithText("Skip").fetchSemanticsNodes().isNotEmpty()) tap("Skip") else tap("Next") }
+        see("Here's what we know so far"); tap("Open Oryvi"); see("Day 13"); assertEquals(4, Store(context).load().data.logs.size)
+    }
+    @Test fun chooseHowLongBefore() {
+        open(history(12), Prefs(onboarded = true, periodReminder = true)); pad("Reminders"); see("The day before it could start")
+        press(ui.onNode(hasContentDescription("3 days")))
+        see("3 days before it could start"); ui.waitUntil(5_000) { Store(context).load().prefs.periodAhead == 3 }; picture("settings-ahead")
+    }
     /** The answer comes first. The chart opens with one tap, and is still open next time. */
     @Test fun chancesAreOneTapDeeper() {
         fun shown(t: String) = ui.onAllNodesWithText(t, substring = true).fetchSemanticsNodes().isNotEmpty()
@@ -387,7 +446,7 @@ class AppTest {
     }
     /** The switch only shows, because turning it on brings up Android's own question. What it says is checked in UsualTest. */
     @Test fun usualSymptomReminder() {
-        open(history(12), Prefs(onboarded = true, usualReminder = true)); tab("Settings"); ui.onNode(hasText("Remind me before my usual symptoms", substring = true)).performScrollTo().assertIsOn(); picture("settings-usual")
+        open(history(12), Prefs(onboarded = true, usualReminder = true)); pad("Reminders"); ui.onNode(hasText("Remind me before my usual symptoms", substring = true)).performScrollTo().assertIsOn(); picture("settings-usual")
         tap("Remind me before my usual symptoms"); ui.waitUntil(5_000) { !Store(context).load().prefs.usualReminder }
     }
     @Test fun askedHowRegularOnlyAtTheStart() {

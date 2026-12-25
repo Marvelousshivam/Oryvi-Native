@@ -1,9 +1,16 @@
 package space.oryvi.app.ui
 
+import java.time.temporal.ChronoUnit.DAYS
+import space.oryvi.core.Timing
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.layout.width
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,12 +22,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,10 +34,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
 import space.oryvi.app.OryviModel
 import space.oryvi.app.Saved
@@ -63,20 +63,24 @@ fun PatternsScreen(model: OryviModel, saved: Saved, today: LocalDate, still: Boo
     val word = if (data.settings.situation.hasPhases) tr("period") else tr("bleed")
     val type = MaterialTheme.typography
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    val now = remember(data, today) { CycleEngine.state(data, today)?.takeIf { it.timing !is Timing.Paused && it.timing !is Timing.NeedsUpdate } }
+    val scroll = rememberScrollState(); val clock = pondClock(still, scroll.isScrollInProgress)
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 16.dp), Arrangement.spacedBy(12.dp)) {
-        Text(tr("Your patterns"), Modifier.padding(start = 6.dp), style = type.headlineMedium)
+    Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 18.dp, vertical = 16.dp), Arrangement.spacedBy(12.dp)) {
+        Text(tr("Your patterns"), Modifier.padding(start = 6.dp).semantics { heading() }, style = type.headlineMedium)
         if (past.isEmpty()) {
             LotusMark(.3f, still, Modifier.fillMaxWidth().height(220.dp))
             Text(tr("Your first full cycle shows up here once you've logged two {0}s. You can add earlier ones in the calendar.", word), Modifier.padding(horizontal = 6.dp), style = type.bodyLarge)
         } else {
             val counted = past.filter { it.status == CycleStatus.Counted }
-            if (counted.isNotEmpty()) NumbersPanel(counted.map { it.length }.average().roundToInt(), counted.minOf { it.length }, counted.maxOf { it.length }, past.map { it.bleedDays }.average().roundToInt())
+            if (counted.isNotEmpty()) NumbersPond(counted.map { it.length }.average().roundToInt(), counted.minOf { it.length }, counted.maxOf { it.length }, past.map { it.bleedDays }.average().roundToInt(), clock)
             Panel {
                 Column(Modifier.padding(vertical = 12.dp)) {
-                    Text(tr("Past cycles"), Modifier.padding(horizontal = 18.dp), style = type.titleLarge)
-                    Text(tr("The pink part is bleeding. Tap a cycle if something unusual happened."), Modifier.padding(horizontal = 18.dp).padding(bottom = 6.dp), style = type.bodyMedium, color = quiet)
-                    val longest = past.maxOf { it.length }
+                    Text(tr("Your year"), Modifier.padding(horizontal = 18.dp), style = type.titleLarge)
+                    Text(tr("One bead a day, with bleeding in pink. Tap a cycle if something unusual happened."), Modifier.padding(horizontal = 18.dp).padding(bottom = 6.dp), style = type.bodyMedium, color = quiet)
+                    // Sized by cycles that count. Past 60 days the beads would be too small to see, so those run off the edge.
+                    val longest = maxOf(past.take(12).filter { it.status == CycleStatus.Counted }.maxOfOrNull { it.length } ?: 28, now?.day ?: 0, 28).coerceAtMost(60)
+                    if (now != null) CycleBeads(now.cycleStart, now.day, CycleEngine.periods(data, today).lastOrNull()?.let { (DAYS.between(it.start, it.lastDay) + 1).toInt() } ?: 0, longest, still, today = true, modifier = Modifier.padding(horizontal = 18.dp, vertical = 9.dp))
                     past.take(12).forEach { c -> CycleRow(c, longest, still) { out ->
                         model.cycle { s -> s.copy(excluded = if (out) s.excluded + c.start else s.excluded - c.start) }
                     } }
@@ -114,31 +118,34 @@ fun PatternsScreen(model: OryviModel, saved: Saved, today: LocalDate, still: Boo
     }
 }
 
-/** One cycle as a bar: its length, with the bleeding days at the start. */
+/** One cycle on one line: when it began, a bead for each day, and how long it was. */
+@Composable
+private fun CycleBeads(start: LocalDate, length: Int, bleeding: Int, longest: Int, still: Boolean, modifier: Modifier = Modifier, counted: Boolean = true, today: Boolean = false) {
+    var shown by remember { mutableStateOf(still) }
+    LaunchedEffect(Unit) { shown = true }
+    val grow = animateFloatAsState(if (shown) 1f else 0f, tween(if (still) 0 else 900), label = "beads")
+    val scheme = MaterialTheme.colorScheme; val type = MaterialTheme.typography
+    val said = if (today) tr("Day {0}", length) else days(length); val color = if (today) scheme.primary else if (counted) scheme.onSurface else scheme.onSurfaceVariant
+    // A past cycle sits inside a button, which already reads all of it out as one thing.
+    val whole = modifier.fillMaxWidth().then(if (today) Modifier.semantics(mergeDescendants = true) {} else Modifier)
+    // At very large text sizes the words go above the beads, so neither gets squeezed.
+    if (bigText()) Column(whole, Arrangement.spacedBy(4.dp)) {
+        Text("${start.short()}, $said", style = type.bodyMedium, color = color); BeadString(length, bleeding, longest, { grow.value }, Modifier.fillMaxWidth().height(24.dp), counted, today)
+    } else Row(whole, Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        Text(start.short(), Modifier.width(62.dp), style = type.bodyMedium, color = color, maxLines = 1)
+        BeadString(length, bleeding, longest, { grow.value }, Modifier.weight(1f).height(24.dp), counted, today)
+        // Only the number fits beside the beads. Screen readers get the whole phrase.
+        Text("$length", Modifier.width(28.dp).clearAndSetSemantics { contentDescription = said }, style = type.bodyMedium, color = color, textAlign = TextAlign.End, maxLines = 1)
+    }
+}
+
+/** A past cycle. Tapping it offers to leave it out. */
 @Composable
 private fun CycleRow(c: PastCycle, longest: Int, still: Boolean, leaveOut: (Boolean) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    var shown by remember { mutableStateOf(still) }
-    LaunchedEffect(Unit) { shown = true }
-    val grow by animateFloatAsState(if (shown) 1f else 0f, tween(if (still) 0 else 600), label = "bar")
     val scheme = MaterialTheme.colorScheme
-    val counts = c.status == CycleStatus.Counted
     Column(Modifier.fillMaxWidth().clickable(onClickLabel = tr("Options for this cycle")) { open = !open }.padding(horizontal = 18.dp, vertical = 9.dp)) {
-        val big = bigText()
-        // At very large text sizes the words go above the bar, so neither gets squeezed.
-        if (big) Text("${c.start.short()}, ${days(c.length)}", Modifier.padding(bottom = 6.dp), style = MaterialTheme.typography.bodyMedium)
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (!big) Text(c.start.short(), Modifier.weight(.24f), style = MaterialTheme.typography.bodyMedium)
-            Canvas(Modifier.weight(.52f).height(14.dp)) {
-                val w = size.width * c.length / longest * grow
-                val round = CornerRadius(4.dp.toPx())
-                if (counts) drawRoundRect(scheme.outlineVariant, size = Size(w, size.height), cornerRadius = round)
-                else drawRoundRect(scheme.outline, Offset(1f, 1f), Size((w - 2f).coerceAtLeast(0f), size.height - 2f), round, style = Stroke(1.dp.toPx()))
-                val bleed = w * c.bleedDays / c.length
-                drawRoundRect(Phase.Menstrual.color.copy(alpha = if (counts) 1f else .5f), size = Size(bleed, size.height), cornerRadius = round)
-            }
-            if (!big) Text(days(c.length), Modifier.weight(.24f), style = MaterialTheme.typography.bodyMedium, color = if (counts) scheme.onSurface else scheme.onSurfaceVariant)
-        }
+        CycleBeads(c.start, c.length, c.bleedDays, longest, still, counted = c.status == CycleStatus.Counted)
         when (c.status) {
             CycleStatus.LeftOut -> Text(tr("Not counted"), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
             CycleStatus.MissedLog -> Text(tr("Not counted: a period in between may not have been logged"), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
@@ -157,15 +164,16 @@ private fun CycleRow(c: PastCycle, longest: Int, still: Boolean, leaveOut: (Bool
     }
 }
 
+/** A small ring shows when in the cycle it comes. */
 @Composable
-private fun PatternRow(p: Pattern, word: String) = Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-    Text(tr(p.symptom), style = MaterialTheme.typography.titleMedium)
-    Text(
-        tr("{0}, in {1} of your last {2} cycles", if (p.moment == Moment.During) tr("During your {0}", word) else tr("In the week before your {0}", word), p.cycles, p.outOf),
-        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    val c = if (p.moment == Moment.During) Phase.Menstrual.color else Phase.LateLuteal.color
-    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        repeat(p.outOf) { i -> Surface(Modifier.size(12.dp), CircleShape, if (i < p.cycles) c else MaterialTheme.colorScheme.surfaceVariant) {} }
+private fun PatternRow(p: Pattern, word: String) = Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+    val during = p.moment == Moment.During
+    MomentRing(if (during) 0 else 21, if (during) 5 else 7, if (during) Phase.Menstrual.color else Phase.LateLuteal.color)
+    Column(Modifier.weight(1f)) {
+        Text(tr(p.symptom), style = MaterialTheme.typography.titleMedium)
+        Text(
+            tr("{0}, in {1} of your last {2} cycles", if (during) tr("During your {0}", word) else tr("In the week before your {0}", word), p.cycles, p.outOf),
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }

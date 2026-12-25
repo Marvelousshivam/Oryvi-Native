@@ -1,5 +1,8 @@
 package space.oryvi.app.ui
 
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.runtime.State
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -17,7 +20,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -149,8 +151,10 @@ fun GuessPanel(r: TrackRecord, word: String, still: Boolean) = Panel {
                 if (!big) Text(g.actual.short(), Modifier.weight(.21f), style = type.bodyMedium)
                 Canvas(Modifier.weight(.39f).height(18.dp)) {
                     fun x(d: LocalDate) = size.width * (.5f + DAYS.between(g.middle, d) / reach / 2)
-                    val half = size.width / reach / 4
-                    drawRoundRect(c.outlineVariant, Offset(x(g.from) - half, 4.dp.toPx()), Size(x(g.to) - x(g.from) + 2 * half, size.height - 8.dp.toPx()), CornerRadius(size.height / 2))
+                    val half = size.width / reach / 4; val days = DAYS.between(g.from, g.to).toInt()
+// One bead for each day it could have been. A very wide range has no room for beads and becomes a band.
+                    if (half * 2 > 2.4.dp.toPx()) for (d in 0..days) drawCircle(c.secondaryContainer, minOf(half * .8f, 4.5.dp.toPx()), Offset(x(g.from.plusDays(d.toLong())), size.height / 2))
+                    else drawRoundRect(c.secondaryContainer, Offset(x(g.from) - half, 4.dp.toPx()), Size(x(g.to) - x(g.from) + 2 * half, size.height - 8.dp.toPx()), CornerRadius(5.dp.toPx()))
                     val at = Offset(size.width / 2 + (x(g.actual) - size.width / 2) * grow.value, size.height / 2)
                     drawCircle(Phase.Menstrual.color, 6.dp.toPx(), at)
                     // An open dot fell outside the range, so a miss is easy to spot.
@@ -159,21 +163,29 @@ fun GuessPanel(r: TrackRecord, word: String, still: Boolean) = Panel {
                 if (!big) Text(off, Modifier.weight(.40f), style = type.bodyMedium, color = c.onSurfaceVariant)
             }
         }
-        Text(tr("The bar is what Oryvi said. The dot is when it came. An open dot fell outside the range."), style = type.bodyMedium, color = c.onSurfaceVariant)
+        Text(tr("The small beads are the days Oryvi said. The pink one is when it came, and it's open if that was outside the range."), style = type.bodyMedium, color = c.onSurfaceVariant)
     }
 }
 
-/** Three numbers worth knowing by heart, large enough to read at a glance. */
+/** Three numbers worth knowing by heart, each on its own pad. */
 @Composable
-fun NumbersPanel(cycle: Int, shortest: Int, longest: Int, bleed: Int) = Panel {
-    val tiles = listOfNotNull(cycle.toString() to tr("days in a usual cycle"), (if (shortest == longest) null else "$shortest–$longest")?.let { it to tr("shortest and longest") }, bleed.toString() to tr("days of bleeding"))
-    if (bigText()) Column(Modifier.padding(18.dp), Arrangement.spacedBy(12.dp)) { tiles.forEach { (n, t) -> Number(n, t) } }
-    else Row(Modifier.padding(18.dp), Arrangement.spacedBy(14.dp)) { tiles.forEach { (n, t) -> Number(n, t, Modifier.weight(1f)) } }
-}
-
-@Composable
-private fun Number(n: String, label: String, modifier: Modifier = Modifier) = Column(modifier.semantics(mergeDescendants = true) {}) {
-    Text(n, style = MaterialTheme.typography.headlineMedium, maxLines = 1, softWrap = false)
-    Spacer(Modifier.height(2.dp))
-    Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+fun NumbersPond(cycle: Int, shortest: Int, longest: Int, bleed: Int, clock: State<Float>) {
+    val pads = listOfNotNull(cycle.toString() to tr("days in a usual cycle"), (if (shortest == longest) null else "$shortest–$longest")?.let { it to tr("shortest and longest") }, bleed.toString() to tr("days of bleeding"))
+    val spot = @Composable { i: Int, m: Modifier -> PadSpot(listOf(-.6f, 2.2f, .9f)[i], i * 2, listOf(47.dp, 52.dp, 44.dp)[i], clock, m) {
+        val n = pads[i].first
+        // The pad doesn't grow with the text, so the number stops growing where it would run off the leaf.
+        val size = with(LocalDensity.current) { ((if (n.length > 3) 20 else 26) * minOf(fontScale, 1.25f)).dp.toSp() }
+        Text(n, style = MaterialTheme.typography.headlineMedium.copy(fontSize = size), maxLines = 1, softWrap = false)
+    } }
+    // Large text needs the whole width, so the words move beside the pads.
+    if (bigText()) Column { pads.forEachIndexed { i, (_, t) -> Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
+        spot(i, Modifier.size(128.dp, 92.dp)); Text(t, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+    } } }
+    else Row(Modifier.fillMaxWidth()) { pads.forEachIndexed { i, (_, t) ->
+        // The middle one lies a little lower, the way pads do.
+        Column(Modifier.weight(1f).padding(top = if (i == 1) 10.dp else 0.dp).semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
+            spot(i, Modifier.fillMaxWidth().height(92.dp))
+            Text(t, Modifier.padding(horizontal = 4.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        }
+    } }
 }

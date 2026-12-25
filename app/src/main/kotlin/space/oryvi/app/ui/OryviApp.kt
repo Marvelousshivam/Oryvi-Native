@@ -48,13 +48,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import space.oryvi.app.LogAsk
 import space.oryvi.app.OryviModel
 import space.oryvi.app.Screen
 import java.time.LocalDate
 import space.oryvi.app.tr
 
 @Composable
-fun OryviApp(model: OryviModel, unlocked: Boolean, unlock: (() -> Unit) -> Unit, canLock: () -> Boolean) = OryviTheme {
+fun OryviApp(model: OryviModel, unlocked: Boolean, unlock: (() -> Unit) -> Unit, canLock: () -> Boolean, asked: LogAsk? = null, answered: () -> Unit = {}) = OryviTheme {
     val screen by model.screen.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(model) { model.message.collect { text -> if (text != null) { model.message.value = null; snackbar.showSnackbar(tr(text)) } } }
@@ -67,6 +68,9 @@ fun OryviApp(model: OryviModel, unlocked: Boolean, unlock: (() -> Unit) -> Unit,
     val inside = ready != null && ready.prefs.onboarded && (!ready.prefs.lock || unlocked)
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var logging by remember { mutableStateOf(false) }
+    var mood by remember { mutableStateOf<String?>(null) }
+    // A tap on a widget opens today's log, once the app is unlocked and set up.
+    LaunchedEffect(asked, inside) { if (asked != null && inside) { mood = asked.mood; logging = true; answered() } }
     BackHandler(inside && tab != 0) { tab = 0 }
     var reading by rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -98,7 +102,7 @@ fun OryviApp(model: OryviModel, unlocked: Boolean, unlock: (() -> Unit) -> Unit,
                                 0 -> HomeScreen(model, s.saved, today, still) { id -> reading = id }
                                 1 -> CalendarScreen(model, s.saved, today)
                                 2 -> PatternsScreen(model, s.saved, today, still) { id -> reading = id }
-                                else -> SettingsScreen(model, s.saved, unlock, canLock) { id -> reading = id }
+                                else -> SettingsScreen(model, s.saved, still, unlock, canLock) { id -> reading = id }
                             } } }
                         }
                     }
@@ -107,16 +111,16 @@ fun OryviApp(model: OryviModel, unlocked: Boolean, unlock: (() -> Unit) -> Unit,
                         Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(118.dp)
                             .background(Brush.verticalGradient(0f to Color.Transparent, .6f to MaterialTheme.colorScheme.background)),
                     )
-                    if (inside) FloatingPill(tab, { tab = it }, { logging = true }, Modifier.align(Alignment.BottomCenter))
+                    if (inside) FloatingPill(tab, { tab = it }, { mood = null; logging = true }, Modifier.align(Alignment.BottomCenter))
                     if (inside) AnimatedContent(
                         reading, Modifier.fillMaxSize(), label = "reading",
                         transitionSpec = {
                             if (still) fadeIn(tween(0)) togetherWith fadeOut(tween(0))
                             else (slideInVertically(tween(300)) { it / 10 } + fadeIn(tween(220))) togetherWith (slideOutVertically(tween(220)) { it / 10 } + fadeOut(tween(160)))
                         },
-                    ) { id -> if (id != null) LearnScreen(id, s.saved.data.settings, model::saveLeaflet) { reading = null } }
+                    ) { id -> if (id != null) LearnScreen(id, s.saved.data.settings, still, model::saveLeaflet) { reading = null } }
                     if (inside && logging) LogSheet(
-                        today, s.saved.data.draft(today), s.saved.data.settings, { logging = false },
+                        today, s.saved.data.draft(today).let { d -> mood?.let { d.copy(mood = it) } ?: d }, s.saved.data.settings, { logging = false },
                         { name -> model.cycle { c -> c.copy(customSymptoms = c.customSymptoms + name) } },
                     ) { model.log(today, it); logging = false }
                 }

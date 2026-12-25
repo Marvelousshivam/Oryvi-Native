@@ -1,7 +1,10 @@
 package space.oryvi.app.ui
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.Alignment
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -22,8 +25,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.health.connect.client.PermissionController
@@ -119,20 +120,20 @@ fun MoodPanel(parts: List<MoodPart?>) = Panel {
     val colours = listOf(Phase.Menstrual.color, Phase.Follicular.color, Phase.LateLuteal.color)
     Column(Modifier.padding(18.dp), Arrangement.spacedBy(16.dp)) {
         Text(tr("Moods through the cycle"), style = type.titleLarge)
-        parts.forEachIndexed { i, p ->
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(tr(PARTS[i]), style = type.titleMedium)
-                if (p == null) Text(tr("Not enough moods logged here yet."), style = type.bodyMedium, color = quiet)
-                else for ((mood, n) in p.top) Column {
-                    Row(Modifier.fillMaxWidth()) { Text(tr(mood), Modifier.weight(1f), style = type.bodyMedium); Text(tr("{0} of {1} days", n, p.days), style = type.bodyMedium, color = quiet) }
-                    Canvas(Modifier.fillMaxWidth().padding(top = 3.dp).height(6.dp)) {
-                        val round = CornerRadius(size.height / 2)
-                        drawRoundRect(colours[i].copy(alpha = .18f), cornerRadius = round)
-                        drawRoundRect(colours[i], size = Size(maxOf(size.height, size.width * n / p.days), size.height), cornerRadius = round)
-                    }
-                }
+        val said = @Composable { p: MoodPart?, align: TextAlign ->
+            if (p == null) Text(tr("Not enough moods logged here yet."), style = type.bodyMedium, color = quiet, textAlign = align)
+            else p.top.take(2).forEachIndexed { k, (mood, n) ->
+                Text(tr(mood), Modifier.padding(top = if (k == 1) 4.dp else 0.dp), style = type.bodyMedium, textAlign = align); Text(tr("{0} of {1} days", n, p.days), style = type.labelMedium, color = quiet, textAlign = align)
             }
         }
+        // The large face is the mood that came up most.
+        val faces = @Composable { i: Int -> Box(Modifier.height(66.dp), Alignment.Center) { parts[i]?.top?.let { MoodPair(it[0].first, it.getOrNull(1)?.first, colours[i]) } ?: Bead(false) } }
+        if (bigText()) parts.forEachIndexed { i, p -> Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) { Box(Modifier.width(84.dp), Alignment.Center) { faces(i) }; Column(Modifier.weight(1f)) { Text(tr(PARTS[i]), style = type.titleMedium); said(p, TextAlign.Start) } } }
+        else Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { parts.forEachIndexed { i, p ->
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                faces(i); Text(tr(PARTS[i]), Modifier.padding(top = 6.dp, bottom = 2.dp), style = type.labelLarge, textAlign = TextAlign.Center); said(p, TextAlign.Center)
+            }
+        } }
         Text(tr("From your last 6 cycles, counting only days with a mood."), style = type.bodyMedium, color = quiet)
     }
 }

@@ -9,6 +9,7 @@ $app = 'space.oryvi.app'
 $out = Join-Path $root '.sync'; $shots = Join-Path $out 'beta-test'
 New-Item -ItemType Directory -Force $shots | Out-Null
 $report = Join-Path $out 'beta-test.txt'
+Get-ChildItem $shots -File -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue   # only this run's notes
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $script:failed = 0; $script:skipped = 0
 
@@ -135,6 +136,8 @@ else {
     & $Adb -s $script:phone push $file /sdcard/Download/oryvi-beta-test.oryvi 2>&1 | Out-Null
     Phone content call --method scan_volume --uri content://media --arg external_primary | Out-Null
     [void](Tap '^Settings$')
+    # Settings is a pond with a pad for each topic, so the button is one page deeper.
+    $n = Scroll-To '^Privacy and backup$'; if ($n) { Touch $n }
     $n = Scroll-To '^Restore a backup$'
     if (-not $n) { Fail 'The restore button is in Settings' }
     else {
@@ -168,9 +171,17 @@ if (-not $day) { $day = '^Log a day$' }
 
 # ---- Logging, closing, updating
 if (-not (Find '^Log a day$')) { Reopen }
-[void](Tap '^Log a day$')
-$n = Scroll-To '^Cramps$'; if ($n) { Touch $n }
-[void](Tap '^Save$')
+# The sheet has to open first. If it doesn't, say so and try again, so a missed tap and a broken button don't look the same.
+$opened = $false
+foreach ($try in 1..3) {
+    [void](Tap '^Log a day$')
+    if (Wait-For '^Flow$' 8) { $opened = $true; break }
+    if ($script:last) { $script:last | Set-Content (Join-Path $shots "sheet-$try.xml") -Encoding UTF8 }
+    Note "note        The log sheet did not open, attempt $try"
+}
+Check $opened 'The + button opens the log'
+$n = Scroll-To '^Cramps$'; if ($n) { Touch $n } else { Note 'note        Cramps was not found in the log sheet' }
+if (-not (Tap '^Save$')) { Note 'note        Save was not found' }
 [void](Tap '^Today$' 3)
 Check ((Wait-For '^Log a day$') -and (Scroll-To '^Cramps')) 'Logs cramps for today'
 Reopen
@@ -182,19 +193,19 @@ Check (($r -match 'Success') -and (Wait-For $day) -and (Scroll-To '^Cramps')) 'K
 # ---- Every tab, a health page, and a language that has never been on a phone
 [void](Tap '^Calendar$'); Check (Wait-For '^Mark period days$') 'Calendar opens'
 [void](Tap '^Patterns$'); Check (Wait-For '^Patterns$') 'Patterns opens'
-[void](Tap '^Settings$'); Check (Wait-For '^Language / ') 'Settings opens'
+[void](Tap '^Settings$'); Check (Wait-For '^Your cycle$') 'Settings opens'
 $n = Scroll-To '^Health pages$'; if ($n) { Touch $n }
 $n = Scroll-To '^PMOS, also called PCOS$'; if ($n) { Touch $n }
 $x = Screen
 Check ($n -and $x -and -not (Find '^Period pain and endometriosis$' $x) -and @($x.SelectNodes('//node') | Where-Object { $_.GetAttribute('text').Length -gt 80 }).Count -gt 0) 'A health page opens'
 Reopen
-[void](Tap '^Settings$'); [void](Tap '^Language / '); [void](Tap '^Portugu'); [void](Tap '^(Pronto|Done)$')
+[void](Tap '^Settings$'); $n = Scroll-To '^Look and language$'; if ($n) { Touch $n }; [void](Tap '^Language / '); [void](Tap '^Portugu'); [void](Tap '^(Pronto|Done)$')
 Check ((Wait-For '^Ajustes$') -and (Wait-For '^Hoje$')) 'Switches to Portuguese'
 [void](Tap '^Idioma / '); [void](Tap '^English$'); [void](Tap '^(Pronto|Done)$')
 Check (Wait-For '^Settings$') 'Switches back to English'
 
 # ---- Random taps, only on buttons that stay inside Oryvi
-$avoid = 'backup|Backup|Lock Oryvi|Remind me|check-in|written it down|Restore|spreadsheet|summary|Share|leaflet|Health Connect|[Aa]llow|Choose a file|medicine|reminders|Say what|restock|Delete everything|Language|https?:|NHS|WHO|ACOG|CDC|Lancet|npj|Health Study|Source|Tell someone'
+$avoid = 'backup|Backup|Lock Oryvi|Remind me|check-in|written it down|Restore|spreadsheet|summary|Share|leaflet|Health Connect|[Aa]llow|Choose a file|medicine|reminders|Say what|restock|Delete everything|Language|[Ff]eedback|Check for updates|widget|Bring your history|Lotus|Ring of days|Days ahead|https?:|NHS|WHO|ACOG|CDC|Lancet|npj|Health Study|Source|Tell someone'
 $tapped = 0; $left = 0
 Reopen
 foreach ($i in 1..$Taps) {

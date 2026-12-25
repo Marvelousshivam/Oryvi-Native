@@ -1,0 +1,20 @@
+Oryvi predicts your next period as a range of days, and shows how likely each day is. When it isn't sure, it says so.
+
+Everything stays on your phone, encrypted. There is no account, no ads and no tracking. Oryvi doesn't have permission to use the internet, so it can't send your data anywhere.
+
+<b>What it does</b>
+• Period, symptom, mood and pain logging
+• Ranges that get narrower as it learns your cycle, and stay wide when your cycle varies
+• PMOS (formerly PCOS), irregular cycles, perimenopause, birth control and teenage cycles
+• Reminders before a period, before your usual symptoms, and for pads, tampons and medicine
+• Five home screen widgets that show only a number until you ask for more
+• Import from Clue, Flo and drip
+• App lock, and encrypted backups you keep where you like
+• Health pages with sources, readable offline
+• English, Hindi, Bengali, Marathi, Spanish, Portuguese, French and German
+
+This is a test version. The health pages list their sources, but a doctor hasn't reviewed them yet, and the translations still need checking by native speakers.
+
+Oryvi gives estimates, not medical advice. It can't diagnose anything and isn't contraception.
+
+Most of the code and text was written with Claude, an AI system by Anthropic. How the predictions were tested, and where they fall short, is published with the code.

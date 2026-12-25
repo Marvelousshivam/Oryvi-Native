@@ -60,9 +60,26 @@
                 <action android:name="android.intent.action.TIME_SET" />
             </intent-filter>
         </receiver>
-        <receiver android:name=".Widget" android:exported="false" android:label="@string/app_name">
+        <!-- Home screen widgets. The names say nothing about periods, because the phone lists them next to other apps'. -->
+        <receiver android:name=".PondWidget" android:exported="false" android:label="@string/widget_pond">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_pond" />
+        </receiver>
+        <receiver android:name=".Widget" android:exported="false" android:label="@string/widget_ring">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
+        </receiver>
+        <receiver android:name=".AheadWidget" android:exported="false" android:label="@string/widget_ahead">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_ahead" />
+        </receiver>
+        <receiver android:name=".MoodWidget" android:exported="false" android:label="@string/widget_mood">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_mood" />
+        </receiver>
+        <receiver android:name=".LogWidget" android:exported="false" android:label="@string/widget_log">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_log" />
         </receiver>
     </application>
 </manifest>

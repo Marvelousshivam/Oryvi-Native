@@ -77,7 +77,8 @@ fun Onboarding(model: OryviModel, saved: Saved, today: LocalDate, still: Boolean
                     }
                     Step.Dates -> Question(tr("When did your last period start?"), tr("This starts the count. If you remember earlier ones, tap those first days too. Even one more makes predictions better.")) {
                         MonthGrid(today, null, chosen = s.knownStarts, latest = today, onSelect = { d -> s = s.copy(knownStarts = s.knownStarts.toggle(d)) },
-                            draw = { d -> if (d in s.knownStarts) drawCircle(Phase.Menstrual.color.copy(alpha = .62f), size.minDimension * .42f) })
+                            draw = { d -> if (d in s.knownStarts || saved.data.logs[d]?.flow?.isPeriod == true) drawCircle(Phase.Menstrual.color.copy(alpha = .62f), size.minDimension * .42f) })
+                        BringHistory(model)
                         if (s.knownStarts.isNotEmpty()) Text(tr("Chosen: {0}", s.knownStarts.sorted().joinToString { it.short() }), style = type.bodyMedium)
                     }
                     Step.Usual -> Question(tr("What's usual for you?"), tr("Oryvi starts here, then learns from what you log.")) {
@@ -89,7 +90,7 @@ fun Onboarding(model: OryviModel, saved: Saved, today: LocalDate, still: Boolean
                     Step.Goal -> Question(tr("What would help most?"), tr("This decides what you see first.")) { GoalQuestion(s) { s = it } }
                     Step.Track -> Question(tr("What do you want to keep track of?"), tr("These come first when you log a day. You can always log the others.")) { TrackedQuestion(s) { s = it } }
                     Step.Private -> Question(tr("Keep it private"), tr("All of these are optional, and you can change them in Settings.")) { PrivacyControls(model, saved.prefs, unlock, canLock) }
-                    Step.Ready -> { Ready(s, today); NameField(name) { name = it } }
+                    Step.Ready -> { Ready(saved.data.copy(settings = s), today); NameField(name) { name = it } }
                 }
             }
         }
@@ -100,7 +101,7 @@ fun Onboarding(model: OryviModel, saved: Saved, today: LocalDate, still: Boolean
                 Step.Ready -> BigButton(tr("Open Oryvi")) { model.finishSetup(s, name) }
                 else -> {
                     BigButton(tr("Next")) { go(1) }
-                    if (!s.answers(step)) TextButton({ go(1) }) { Text(tr("Skip")) } else TextButton({ go(-1) }) { Text(tr("Back")) }
+                    if (!s.answers(step) && !(step == Step.Dates && saved.data.logs.isNotEmpty())) TextButton({ go(1) }) { Text(tr("Skip")) } else TextButton({ go(-1) }) { Text(tr("Back")) }
                 }
             }
         }
@@ -133,8 +134,9 @@ fun NameField(name: String, change: (String) -> Unit) = OutlinedTextField(
 )
 
 @Composable
-private fun Ready(s: CycleSettings, today: LocalDate) {
-    val state = remember(s) { CycleEngine.state(OryviData(settings = s), today) }
+private fun Ready(data: OryviData, today: LocalDate) {
+    val s = data.settings
+    val state = remember(data) { CycleEngine.state(data, today) }
     val type = MaterialTheme.typography
     when {
         s.situation.pausesPredictions -> {
@@ -159,6 +161,7 @@ private fun Ready(s: CycleSettings, today: LocalDate) {
 
 @Composable
 fun CycleControls(s: CycleSettings, change: (CycleSettings) -> Unit) = Column(Modifier.padding(vertical = 8.dp)) {
+    MonthRing(s.typicalCycle, s.typicalPeriod)
     LengthRow(tr("Cycle length"), s.typicalCycle, 28, 15..90) { change(s.copy(typicalCycle = it)) }
     LengthRow(tr("Period length"), s.typicalPeriod, 5, 2..10) { change(s.copy(typicalPeriod = it)) }
     Column(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), Arrangement.spacedBy(8.dp)) {

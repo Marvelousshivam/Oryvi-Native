@@ -12,7 +12,8 @@ The file is `release\Oryvi-….apk`. It sits next to the test version and doesn'
 - [ ] Delete everything again, and restore it with the recovery key
 - [ ] Set the check-in reminder for the next hour: a notification comes
 - [ ] Restart the phone: the reminder still comes the next day
-- [ ] Add the widget: it shows the right day
+- [ ] Add each of the five widgets from Settings: they show the right day, and only a number until "Show more on widgets" is on
+- [ ] Tap a face on the Mood widget: today's log opens with it chosen, and nothing is saved until Save
 - [ ] Make the PDF for a doctor, and open it
 - [ ] Switch to Portuguese, then Hindi, and look through the main screens
 - [ ] Import a real Clue, Flo or drip file if you can get one

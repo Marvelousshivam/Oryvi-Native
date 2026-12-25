@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the widget names, which the phone itself shows. Everything else is in core/src/main/resources/lang. -->
+<resources>
+    <string name="widget_pond">Loto</string>
+    <string name="widget_ring">Círculo de días</string>
+    <string name="widget_ahead">Próximos días</string>
+    <string name="widget_mood">Estado de ánimo</string>
+    <string name="widget_log">Registrar hoy</string>
+</resources>

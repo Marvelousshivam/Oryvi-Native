@@ -195,9 +195,9 @@ object Learn {
         },
     )
 
+    private fun first(s: CycleSettings) = s.conditions.sorted().map(::forCondition) + listOfNotNull("perimenopause".takeIf { s.situation == Situation.Perimenopause }, "first".takeIf { s.age == AgeBand.Under18 }, "ovulation".takeIf { s.goal == Goal.Conceive })
+    /** Pages picked by what the person has told Oryvi. Empty when they've told it nothing that points to one. */
+    fun fitting(s: CycleSettings): List<Article> = first(s).distinct().mapNotNull { id -> articles.find { it.id == id } }
     /** Every page, with the ones that fit this person first. */
-    fun ordered(s: CycleSettings): List<Article> {
-        val first = s.conditions.sorted().map(::forCondition) + listOfNotNull("perimenopause".takeIf { s.situation == Situation.Perimenopause }, "first".takeIf { s.age == AgeBand.Under18 }, "ovulation".takeIf { s.goal == Goal.Conceive })
-        return articles.sortedBy { a -> first.indexOf(a.id).let { if (it < 0) first.size else it } }
-    }
+    fun ordered(s: CycleSettings): List<Article> = first(s).let { f -> articles.sortedBy { a -> f.indexOf(a.id).let { if (it < 0) f.size else it } } }
 }

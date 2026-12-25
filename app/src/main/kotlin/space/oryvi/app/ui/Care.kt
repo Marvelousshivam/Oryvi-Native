@@ -1,8 +1,6 @@
 package space.oryvi.app.ui
 
 import android.Manifest
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.OutlinedButton
@@ -22,7 +20,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -79,10 +76,10 @@ fun CarePanel(model: OryviModel, saved: Saved) {
     val allowed = askToNotify(model)
     Panel {
         Column(Modifier.padding(vertical = 6.dp)) {
-            s.medicines.sortedBy { it.at }.forEach { m -> AboutRow(m.name, tr("Every day around {0}", m.time())) { editing = m } }
-            AboutRow(tr("Add a medicine"), tr("A daily reminder, and a tick when you've taken it")) { adding = true }
-            AboutRow(tr("Patch, ring or other birth control"), s.birthControl?.let { b -> b.next(LocalDate.now())?.let { (d, step) -> "${tr(step.label)}: ${d.format(far(d))}" } ?: tr("{0}: the date has passed", tr(b.method.label)) }, tr("A reminder on the days it needs something")) { control = true }
-            AboutRow(tr("Period kit"), s.kit.items.sorted().joinToString { tr(it) }.ifEmpty { null }, tr("Pick what to have ready, and get a reminder to restock")) { kit = true }
+            s.medicines.sortedBy { it.at }.forEach { m -> AboutRow(m.name, tr("Every day around {0}", m.time()), told = true) { editing = m } }
+            AboutRow(tr("Add a medicine"), tr("A daily reminder, and a tick when you've taken it"), told = false) { adding = true }
+            AboutRow(tr("Patch, ring or other birth control"), s.birthControl?.let { b -> b.next(LocalDate.now())?.let { (d, step) -> "${tr(step.label)}: ${d.format(far(d))}" } ?: tr("{0}: the date has passed", tr(b.method.label)) }, tr("A reminder on the days it needs something"), told = s.birthControl != null) { control = true }
+            AboutRow(tr("Period kit"), s.kit.items.sorted().joinToString { tr(it) }.ifEmpty { null }, tr("Pick what to have ready, and get a reminder to restock"), told = s.kit.items.isNotEmpty()) { kit = true }
         }
     }
     if (adding) MedicineDialog(null, s.medicines.map { it.name }, { adding = false }) { m ->
@@ -109,24 +106,17 @@ private fun BirthControlDialog(old: BirthControl?, close: () -> Unit, done: (Bir
     var method by remember { mutableStateOf(old?.method) }
     var date by remember { mutableStateOf(old?.date) }
     var picking by remember { mutableStateOf(false) }
-    AlertDialog(
-        onDismissRequest = close, title = { Text(tr("Birth control reminders")) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
-                Choices(Method.entries, method, { it.label }, clearable = false) { m -> if (m?.repeats != method?.repeats) date = null; method = m }
-                Text(tr("For a daily pill, add it as a medicine instead."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                method?.let { m ->
-                    Text(if (m.repeats) tr("When did you start your current one, or when will you start?") else tr("When is the next one due? Your clinic or leaflet will say."))
-                    OutlinedButton({ picking = true }) { Text(date?.let { it.format(far(it)) } ?: tr("Choose a date")) }
-                    if (m.repeats) Text(tr("Counts 3 weeks on and 1 week off. If your leaflet says something else, follow the leaflet."), style = MaterialTheme.typography.bodyMedium)
-                    else Text(tr("Reminds you 2 weeks before, and on the day."), style = MaterialTheme.typography.bodyMedium)
-                }
-                if (old != null) Link(tr("Remove these reminders")) { done(null) }
-            }
-        },
-        confirmButton = { TextButton({ done(BirthControl(method!!, date!!)) }, enabled = method != null && date != null) { Text(tr("Save")) } },
-        dismissButton = { TextButton(close) { Text(tr("Cancel")) } },
-    )
+    PickSheet(tr("Birth control reminders"), close, tr("Save"), method != null && date != null, { done(BirthControl(method!!, date!!)) }) {
+        Choices(Method.entries, method, { it.label }, clearable = false) { m -> if (m?.repeats != method?.repeats) date = null; method = m }
+        Text(tr("For a daily pill, add it as a medicine instead."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        method?.let { m ->
+            Text(if (m.repeats) tr("When did you start your current one, or when will you start?") else tr("When is the next one due? Your clinic or leaflet will say."))
+            OutlinedButton({ picking = true }) { Text(date?.let { it.format(far(it)) } ?: tr("Choose a date")) }
+            if (m.repeats) Text(tr("Counts 3 weeks on and 1 week off. If your leaflet says something else, follow the leaflet."), style = MaterialTheme.typography.bodyMedium)
+            else Text(tr("Reminds you 2 weeks before, and on the day."), style = MaterialTheme.typography.bodyMedium)
+        }
+        if (old != null) Link(tr("Remove these reminders")) { done(null) }
+    }
     if (picking) {
         // Material's picker counts in UTC, whatever the phone's time zone.
         val state = rememberDatePickerState((date ?: LocalDate.now()).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli())
@@ -149,22 +139,15 @@ private fun MedicineDialog(old: Medicine?, taken: List<String>, onDismiss: () ->
     var name by remember { mutableStateOf(old?.name ?: "") }
     val time = rememberTimePickerState((old?.at ?: 540) / 60, (old?.at ?: 540) % 60, DateFormat.is24HourFormat(LocalContext.current))
     val clean = name.trim(); val used = taken.any { it.equals(clean, ignoreCase = true) }
-    AlertDialog(
-        onDismissRequest = onDismiss, title = { Text(if (old == null) tr("Add a medicine") else tr("Change this medicine")) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                OutlinedTextField(
-                    name, { name = it.filter { c -> c != ';' && c != '\n' }.take(30) }, Modifier.fillMaxWidth(), label = { Text(tr("Name")) }, singleLine = true, isError = used,
-                    supportingText = { Text(if (used) tr("That's already on your list. For a second dose, add the time of day to its name.") else tr("Shown in the reminder only if you let reminders say what they're for.")) },
-                )
-                TimeInput(time)
-                Text(tr("Your phone may deliver it a few minutes late."), style = MaterialTheme.typography.bodyMedium)
-                if (old != null) Link(tr("Remove this medicine")) { onDone(null) }
-            }
-        },
-        confirmButton = { TextButton({ onDone(Medicine(clean, time.hour * 60 + time.minute)) }, enabled = clean.isNotEmpty() && !used) { Text(tr("Save")) } },
-        dismissButton = { TextButton(onDismiss) { Text(tr("Cancel")) } },
-    )
+    PickSheet(if (old == null) tr("Add a medicine") else tr("Change this medicine"), onDismiss, tr("Save"), clean.isNotEmpty() && !used, { onDone(Medicine(clean, time.hour * 60 + time.minute)) }) {
+        OutlinedTextField(
+            name, { name = it.filter { c -> c != ';' && c != '\n' }.take(30) }, Modifier.fillMaxWidth(), label = { Text(tr("Name")) }, singleLine = true, isError = used,
+            supportingText = { Text(if (used) tr("That's already on your list. For a second dose, add the time of day to its name.") else tr("Shown in the reminder only if you let reminders say what they're for.")) },
+        )
+        TimeInput(time)
+        Text(tr("Your phone may deliver it a few minutes late."), style = MaterialTheme.typography.bodyMedium)
+        if (old != null) Link(tr("Remove this medicine")) { onDone(null) }
+    }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -172,7 +155,7 @@ private fun MedicineDialog(old: Medicine?, taken: List<String>, onDismiss: () ->
 private fun KitDialog(model: OryviModel, saved: Saved, close: () -> Unit) {
     val kit = saved.data.settings.kit
     val allowed = askToNotify(model)
-    PickDialog(tr("What do you like to have ready?"), close) {
+    PickSheet(tr("What do you like to have ready?"), close) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 KIT_ITEMS.forEach { x -> Chip(x, x in kit.items) {

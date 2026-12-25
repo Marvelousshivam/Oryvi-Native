@@ -5,6 +5,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,24 +27,19 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import space.oryvi.app.Eyes
+import space.oryvi.app.FACES
+import space.oryvi.app.Face
 import space.oryvi.app.tr
-
-private enum class Eyes { Dot, Shut, Wide, Half }
-
-/** [mouth] runs from -1 (down) to 1 (a full smile). [brows] above 0 look worried, below 0 cross. */
-private class Face(val mouth: Float, val eyes: Eyes = Eyes.Dot, val brows: Float = 0f, val open: Boolean = false)
-
-private val FACES = mapOf(
-    "Happy" to Face(.9f), "Calm" to Face(.5f, Eyes.Shut), "Energetic" to Face(1f, Eyes.Wide, open = true), "Neutral" to Face(0f),
-    "Tired" to Face(-.15f, Eyes.Half), "Sad" to Face(-.7f, brows = .8f), "Anxious" to Face(-.35f, Eyes.Wide, .7f), "Irritable" to Face(-.4f, brows = -.5f),
-)
 
 /** Faces side by side, four to a row. Tapping the chosen one again clears it. */
 @Composable
@@ -99,4 +95,16 @@ private fun DrawScope.face(f: Face, fill: Color, ink: Color, lift: Float) {
     }
     if (f.open) drawPath(mouth, ink)
     drawPath(mouth, ink, style = line)
+}
+
+/** A mood without a button: the one that came up most, large, with the next one beside it. */
+@Composable
+fun MoodPair(first: String, second: String?, tint: Color, modifier: Modifier = Modifier) {
+    val c = MaterialTheme.colorScheme; val dark = isSystemInDarkTheme()
+    Canvas(modifier.size(84.dp, 66.dp)) {
+        val big = 28.dp.toPx(); val small = 15.dp.toPx(); val left = if (second == null) center.x else center.x - 5.dp.toPx()
+        fun put(mood: String, x: Float, y: Float, r: Float, fill: Color, ink: Color) = inset(x - r, y - r, size.width - x - r, size.height - y - r) { face(FACES[mood] ?: Face(0f), fill, ink, 1f) }
+        put(first, left, big + 2.dp.toPx(), big, lerp(tint, if (dark) Color(0xFF241A3C) else Color.White, if (dark) .35f else .5f), if (dark) Color.White else Color(0xFF2A1636))
+        if (second != null) put(second, left + big + 4.dp.toPx(), size.height - small, small, c.surfaceVariant, c.onSurface)
+    }
 }

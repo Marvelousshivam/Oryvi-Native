@@ -41,10 +41,11 @@ import androidx.compose.ui.semantics.setProgress
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
+import space.oryvi.app.PETALS
+import space.oryvi.app.TURN
 import space.oryvi.core.CycleEngine
 import space.oryvi.core.CycleState
 import space.oryvi.core.Phase
-import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max
@@ -52,12 +53,8 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-private class Layer(val count: Int, val length: Float, val spread: Float, val closed: Float, val tone: Float)
-
-private val layers = listOf(Layer(7, 1f, 78f, 9f, 0f), Layer(6, .90f, 62f, 7f, .35f), Layer(5, .74f, 50f, 5f, .7f))
 /** So the opening plays once per launch, not on every visit to the home screen. */
 private var unfolded = false
-private const val TURN = (2 * PI).toFloat()
 
 /** A lotus on a pond. The ring holds one bead per day; dragging spins it so the chosen day comes to the front. */
 @Composable
@@ -165,7 +162,7 @@ fun LotusMark(open: Float, reduceMotion: Boolean, modifier: Modifier = Modifier)
 
 /** Runs from 0 to 1 every 14 seconds. While [paused] it holds still, and then carries on from the same place. */
 @Composable
-private fun pondClock(reduceMotion: Boolean, paused: Boolean = false): State<Float> {
+internal fun pondClock(reduceMotion: Boolean, paused: Boolean = false): State<Float> {
     val shown = remember { mutableFloatStateOf(.25f) }
     LaunchedEffect(reduceMotion, paused) {
         if (reduceMotion || paused) return@LaunchedEffect
@@ -202,7 +199,7 @@ private class Petals {
         key = now
         // Green muddies the petals, so it gets a lighter touch.
         val tintAmount = if (phase == Phase.Follicular) .12f else .30f
-        shapes = layers.flatMap { layer ->
+        shapes = PETALS.flatMap { layer ->
             val mid = (layer.count - 1) / 2f
             val spread = layer.closed + (layer.spread - layer.closed) * open
             val base = lerp(Color(0xFF6B3FA0), Color(0xFFB05AA8), layer.tone)

@@ -51,7 +51,7 @@ class OryviModel(private val app: Application) : AndroidViewModel(app) {
         background.launch(disk) {
             try { store.save(next) } catch (e: Exception) { message.value = tr("Couldn't save. Check that your phone has free space.") }
             Reminders.schedule(app, next)
-            Widget.show(app, next)
+            Widgets.show(app, next)
         }
     }
 
@@ -73,7 +73,7 @@ class OryviModel(private val app: Application) : AndroidViewModel(app) {
 
     fun wipe() {
         viewModelScope.launch {
-            withContext(disk) { store.wipe(); Reminders.cancel(app); Widget.show(app, Saved()) }
+            withContext(disk) { store.wipe(); Reminders.cancel(app); Widgets.show(app, Saved()) }
             // The language stays: someone starting over still wants to be able to read.
             _screen.value = Screen.Ready(Saved(prefs = Prefs(language = saved?.prefs?.language)))
         }

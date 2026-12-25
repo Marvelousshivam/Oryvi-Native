@@ -6,6 +6,7 @@ import android.security.keystore.KeyProperties
 import android.util.AtomicFile
 import kotlinx.serialization.json.*
 import space.oryvi.core.Codec
+import space.oryvi.core.HeadsUp
 import space.oryvi.core.Language
 import space.oryvi.core.OryviData
 import java.io.File
@@ -50,6 +51,8 @@ data class Prefs(
     val backupPending: Boolean = false,
     /** The chance for each day is open on the home screen. */
     val dayChances: Boolean = false,
+    /** How many days before the range the period reminder comes. */
+    val periodAhead: Int = 1,
 )
 
 data class Saved(val data: OryviData = OryviData(), val prefs: Prefs = Prefs())
@@ -107,7 +110,7 @@ class Store(context: Context) {
         put("reduceMotion", p.reduceMotion); put("plainHome", p.plainHome); put("widgetWords", p.widgetWords); put("language", p.language?.code); put("health", p.health)
         put("name", p.name); put("openWords", p.openWords)
         put("backupHeader", p.backupHeader); put("backupKey", p.backupKey); put("backupUri", p.backupUri)
-        put("lastBackup", p.lastBackup); put("backupPending", p.backupPending); put("dayChances", p.dayChances)
+        put("lastBackup", p.lastBackup); put("backupPending", p.backupPending); put("dayChances", p.dayChances); put("periodAhead", p.periodAhead)
     }
 
     private fun prefs(o: JsonObject): Prefs {
@@ -120,6 +123,7 @@ class Store(context: Context) {
             text("name").orEmpty(), flag("openWords"),
             text("backupHeader"), text("backupKey"), text("backupUri"),
             o["lastBackup"]?.jsonPrimitive?.longOrNull ?: 0, flag("backupPending"), flag("dayChances"),
+            (o["periodAhead"]?.jsonPrimitive?.intOrNull ?: 1).coerceIn(HeadsUp.CHOICES),
         )
     }
 

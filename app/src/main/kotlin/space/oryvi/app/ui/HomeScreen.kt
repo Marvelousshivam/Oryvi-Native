@@ -57,6 +57,7 @@ import space.oryvi.core.daysPastRange
 import space.oryvi.core.TrackRecord
 import java.time.LocalDate
 import kotlin.math.roundToInt
+import space.oryvi.app.QUICK_MOODS
 import space.oryvi.app.tr
 
 private class LogRequest(val date: LocalDate, val start: DayLog)
@@ -259,7 +260,6 @@ private fun greeting(name: String): String {
     return if (name.isBlank()) hello else "$hello, $name"
 }
 
-private val QUICK_MOODS = listOf("Happy", "Calm", "Tired", "Sad")
 
 private fun couldStart(s: CycleState?): Boolean = when {
     s == null -> true

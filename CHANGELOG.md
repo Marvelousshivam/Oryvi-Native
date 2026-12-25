@@ -1,5 +1,20 @@
 # Changes
 
+## 2.0.0-beta5 (25 December 2026)
+
+- **Five home screen widgets:** the lotus, the ring of days, the days ahead, a row of moods, and a pad that opens today's log. They show only a number until you switch on "Show more on widgets", and never more while Oryvi is locked.
+- **Patterns has a new look.** Your year is a string of beads for each cycle, one bead a day, with bleeding in pink.
+- **Health pages have a new look too,** with a drawing for each page and the ones that fit you at the top.
+- The predictions work exactly as they did in beta4.
+
+## 2.0.0-beta4 (25 December 2026, released together with beta5)
+
+- **Settings is part of the pond now.** One lily pad for each topic, with a bead that shows whether it's set up. Every question opens on the same sheet as logging.
+- **Bring your history while you set up.** The import from Clue, Flo and drip used to be hidden in Settings. Now it's offered on the first question too.
+- **Send feedback** from Settings, for a problem or an idea. It opens your own email app with everything filled in, and nothing goes out until you press send there. Your phone's model goes along only if you switch it on, and nothing about your cycle is ever added.
+- **Check for updates** opens the download page in your browser. Oryvi can't check by itself, because it can't go online.
+- **Choose how early the period reminder comes,** from 1 to 7 days before your period could start.
+
 ## 2.0.0-beta3 (25 December 2026)
 
 Both changes came from the first person who gave us feedback.

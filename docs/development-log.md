@@ -70,8 +70,29 @@ Times are Indian time. Only what was really measured.
 | About 10:41 | **First public release, 2.0.0-beta2** | On GitHub as a pre-release. The downloaded app is the same file that was tested | Archived on Zenodo as `10.5281/zenodo.25589421` |
 | About 10:51 | oryvi.space pointed at the new website | The addresses are right in public DNS | The HTTPS certificate was still being made at 10:58 |
 | 17:10 | Beta 3 started, from the first feedback on Reddit | A long cycle now says how far past the range it is, and the daily chances are one tap away. 132 core tests pass, the frozen files are unchanged | Not built or tried on a phone yet |
+| 17:20 | Beta 4 written: report a problem, ask for a feature, look for a new version, choose how early the period reminder comes | 134 core tests pass, texts in all 8 languages | Kept off the laptop until beta 3 has been tested. Not built or tried on a phone yet |
 | 17:18 to 17:35 | 680 other starting mixes tried on simulated people | Very small gains. One group went over the limit set beforehand, and the 159 real women did slightly worse | Engine 3 stays. See `research/tuning.md` |
 | 17:32 to 17:42 | Engine 3 tested on 1,665 women it had never seen, from two public files (Utah and Marquette) | 87.5% and 89.4% inside the range, and closer than a 6-cycle average in both. A new mix was tried and not used | See `research/results-new-women.md`. The files aren't in the repository |
 | 18:09 to 18:23 | First build of beta 3 on the laptop failed, then passed | One import was missing in `HomeScreen.kt`. Fixed | Not tried on a phone yet |
 | 18:29 to 18:40 | Signed beta 3 made, on the second try | The builder and `Make Beta` had used the same files at once. `Make Beta` now waits its turn | |
 | 18:41 to 18:53 | The signed beta 3 on the Galaxy A51 | **18 of 18 passed**, 60 random taps, no crash or freeze | Installed over beta2. The new home screen texts still need the full walk on the phone |
+
+### 25 December 2026
+
+| Time | What | Result | Not done, or careful |
+|---|---|---|---|
+| 00:00 to 01:02 | Beta 3's full walk on the Galaxy A51, twice | **52 of 52 passed** both times. The three new home screens were looked at in pictures | |
+| 00:16 to 00:50 | Random-tap rounds got stuck | The test library scrolls forever when something can't be shown in full, and the stuck run kept its log open. Both fixed in the tests, not in the app | Had also held up a round for 3.6 hours the night before |
+| 00:50 to 07:03 | Night rounds | 47 of 47 simulation rounds passed, 46 of 47 random-tap rounds | One round stopped at Android's own question about notifications |
+| About 02:15 | A sharper start for people who say "Pretty regular", planned first, then tested | Passed all five marks | Not in the app. See `research/results-pretty-regular.md` |
+| About 09:40 | **Beta 3 released** | The public download is the same file that was tested | |
+| 10:28 to 10:38 | Beta 4's first walk on the phone | 52 of 54 passed. Both failures were taps that landed on the floating bar, so the tests were wrong | |
+| 10:40 to 10:47 | Pictures of the new report screen showed two real faults | The question was cut in half, and Cancel and Share were half behind the keyboard. Both fixed, 2 of 2 pass | The full walk should run again after this change |
+| 11:00 to 11:05 | One "Send feedback" instead of two screens, and the import from Clue, Flo and drip offered during setup | Shivam found the old screens pointless and didn't know the import existed | Real files from those apps still haven't been tried |
+| 11:20 to 11:42 | Settings rebuilt as lily pads, with the ring of days, bead switches and one kind of sheet for every form. Feedback goes to support@update.oryvi.space | 12 of 12 tests on the phone, 46 pictures, light, dark and at 200% text | The full walk runs tonight. No real mail has been sent to the address yet |
+| 11:53 | Shivam tried "Send feedback": Gmail opened an empty mail | The message now travels inside the email link, with a test for every kind of character | Needs trying again in Gmail |
+| 13:15 to 14:11 | Beta 5: five widgets, a new look for Patterns and the health pages | First walk 55 of 58. Two failures were the tests' own, one passed when run again without a change. Pictures showed five small faults, all fixed: 11 of 11 after | Widgets haven't been placed on a real home screen yet |
+| 14:21 to 14:35 | Beta 4's full walk on the Galaxy A51, by day | **58 of 58 passed**, random taps and made-up people included. Settings looked at in pictures in all 8 languages, in the dark, on its side and in large text | The Hindi test first looked for Health Connect where it was before Settings changed. The test was wrong, not the app |
+| 15:21 to 15:36 | Beta 5's full walk on the Galaxy A51 | **61 of 61 passed**. A picture of a made-up person who forgot a period showed her 111-day gap squashing every other cycle into a line. Fixed, with a test | |
+| 15:42 to 15:50 | The fix for forgotten periods | 11 of 11 tests around it passed, and the release version builds | |
+| 16:00 to 16:20 | Looked for better data for engine 4 | Leads written down: BIMORA at ICPSR, summary tables from the Apple Women's Health Study. A range that corrects itself after each miss was tried on the saved predictions: about a day narrower, right 4 to 5 points less often, no clear gain | While searching, a summary of the mcPHASES paper was seen (192 cycles, and the average length of each phase). Engine 3 was already frozen, and those figures won't be used to build engine 4 |

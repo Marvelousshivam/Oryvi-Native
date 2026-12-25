@@ -12,6 +12,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import space.oryvi.core.CycleEngine
+import space.oryvi.core.HeadsUp
 import space.oryvi.core.Timing
 import space.oryvi.core.Usual
 import java.time.LocalDate
@@ -61,7 +62,7 @@ object Reminders {
         val word = if (saved.data.settings.situation.hasPhases) tr("period") else tr("bleed")
         val usual = if (p.usualReminder) Usual.warning(saved.data, today) else null
         val text = when {
-            p.periodReminder && state != null && CycleEngine.headsUpDue(state, today) -> if (plain) tr("Your {0} may start soon", word) else tr("Something may come up soon")
+            p.periodReminder && state != null && HeadsUp.due(state, today, p.periodAhead) -> if (plain) tr("Your {0} may start soon", word) else tr("Something may come up soon")
             usual != null -> if (plain) tr("Going by your past cycles, this may come in a few days: {0}", tr(usual.name)) else tr("Something may come up soon")
             p.kitReminder && CycleEngine.kitReminderDue(saved.data, today) -> if (plain) tr("Your {0} is near. Time to restock?", word) else tr("Something to pick up this week")
             p.periodReminder && timing is Timing.Late && timing.days % 7 == 0 -> if (plain) (if (saved.data.settings.varies) tr("Has your {0} started?", word) else tr("Has your {0} started? It's later than usual.", word)) else tr("Your calendar could use an update")

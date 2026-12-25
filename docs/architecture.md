@@ -13,7 +13,7 @@ The rule: if a mistake could give someone a wrong date or lose their record, the
 1. A screen calls `OryviModel.log(date, log)`.
 2. The model makes a new copy of the whole record. Nothing is changed in place, so a screen can't show half an update.
 3. The new record goes to the screens at once, and to disk in the background. Closing the app doesn't cancel the save.
-4. After saving, the next reminder is set and the widget redrawn.
+4. After saving, the next reminder is set and the widgets redrawn.
 5. If a backup location is chosen, the backup is marked as due. It's written when the person leaves the app.
 
 `CycleEngine.state(data, today)` then answers everything the home screen asks: the day, the phase, the range, the chance for each day, and whether the period is late. **It's worked out from the logs every time and never saved,** so correcting an old date corrects everything after it.
@@ -44,7 +44,8 @@ The rule: if a mistake could give someone a wrong date or lose their record, the
 | `Store.kt` | Reads and writes the encrypted file |
 | `Reminders.kt` | Sets one alarm at a time. Each sets the next |
 | `Health.kt` | Reads Health Connect. It never writes there |
-| `Pdf.kt`, `Widget.kt`, `Words.kt` | The PDF and leaflets, the widget, and `tr("…")` for translated text |
+| `Pdf.kt`, `Words.kt` | The PDF and leaflets, and `tr("…")` for translated text |
+| `Widget.kt`, `WidgetArt.kt`, `Shapes.kt` | The widgets, how they're drawn (Android's own canvas, because widgets can't use Compose), and the shapes and colours they share with the app |
 | `ui/OryviApp.kt` | Decides what to show: setup, the lock, or one of the four tabs |
 | `ui/HomeScreen.kt`, `Lotus.kt`, `NextPeriod.kt` | The home screen, the lotus and its ring of days, and the chance for each day |
 | `ui/CalendarScreen.kt`, `PatternsScreen.kt`, `SettingsScreen.kt` | The other tabs |
@@ -76,7 +77,7 @@ ORYVI1
 
 - `AndroidManifest.xml` removes the internet permission even if a library asks for it, and both the release script and the GitHub build ([`github/build.yml`](github/build.yml)) check the finished app.
 - Nothing about periods is written to Health Connect, because other apps can read it.
-- Notifications and the widget give nothing away unless the person chose plain words.
+- Notifications and the widgets give nothing away unless the person chose plain words.
 - Android's own cloud backup is off.
 
 ## Adding text

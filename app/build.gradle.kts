@@ -15,8 +15,8 @@ android {
         applicationId = "space.oryvi.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "2.0.0-beta3"
+        versionCode = 7
+        versionName = "2.0.0-beta5"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {
@@ -96,7 +96,8 @@ if (rootProject.file(".sync/install").exists()) {
 
 // If .sync/pictures exists, the next build also walks a separate copy of the app through every screen and saves pictures.
 if (rootProject.file(".sync/pictures").exists()) {
-    android.defaultConfig.testInstrumentationRunnerArguments["class"] = "space.oryvi.app.AppTest,space.oryvi.app.HealthTest,space.oryvi.app.SmoothTest"
+    // Written inside that file, a list of tests runs instead of all of them.
+    android.defaultConfig.testInstrumentationRunnerArguments["class"] = rootProject.file(".sync/pictures").readText().trim().ifEmpty { "space.oryvi.app.AppTest,space.oryvi.app.HealthTest,space.oryvi.app.SmoothTest" }
     tasks.matching { it.name == "assembleUitestAndroidTest" }.configureEach { finalizedBy("connectedUitestAndroidTest") }
 }
 

@@ -5,10 +5,12 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -37,20 +39,14 @@ fun BringHistory(model: OryviModel) {
     val type = MaterialTheme.typography
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) { asking = false; model.readHistory(uri, LocalDate.now()) } }
 
-    Link(tr("Bring history from another app")) { asking = true }
-    if (asking) AlertDialog(
-        onDismissRequest = { asking = false }, title = { Text(tr("Bring your history")) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
-                Text(tr("Paste the first day of each period, in any style. You can check them before they're added."))
-                OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), label = { Text(tr("Dates")) }, placeholder = { Text(tr("3 Oct 2026, 1 Nov 2026")) }, minLines = 2, maxLines = 4)
-                Text(tr("Files from Clue, Flo and drip work, and so do most spreadsheets."), style = type.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Link(tr("Choose a file instead")) { pick.launch(arrayOf("text/*", "application/zip", "application/x-zip-compressed", "application/json", "application/vnd.ms-excel", "application/octet-stream")) }
-            }
-        },
-        confirmButton = { TextButton({ asking = false; model.readHistory(text, LocalDate.now()) }, enabled = text.isNotBlank() && !working) { Text(tr("Check dates")) } },
-        dismissButton = { TextButton({ asking = false }) { Text(tr("Cancel")) } },
-    )
+    Link(tr("Bring your history from Clue, Flo or drip")) { asking = true }
+    if (asking) PickSheet(tr("Bring your history"), { asking = false }, tr("Check dates"), text.isNotBlank() && !working, { asking = false; model.readHistory(text, LocalDate.now()) }) {
+        Text(tr("Files from Clue, Flo and drip work, and so do most spreadsheets."), style = type.bodyLarge)
+        // Most people switching have a file, so it comes first.
+        OutlinedButton({ pick.launch(arrayOf("text/*", "application/zip", "application/x-zip-compressed", "application/json", "application/vnd.ms-excel", "application/octet-stream")) }, Modifier.fillMaxWidth().height(52.dp)) { Text(tr("Choose a file")) }
+        Text(tr("Or paste the first day of each period, in any style. You can check them before they're added."), style = type.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), label = { Text(tr("Dates")) }, placeholder = { Text(tr("3 Oct 2026, 1 Nov 2026")) }, minLines = 2, maxLines = 4)
+    }
     found?.let { f ->
         val n = f.periods.size
         AlertDialog(

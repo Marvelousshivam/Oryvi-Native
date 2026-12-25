@@ -1,0 +1,3 @@
+• Five home screen widgets: lotus, ring of days, days ahead, mood, and log today
+• Patterns and health pages redrawn, with your year as strings of beads
+• Predictions work as they did in beta 4

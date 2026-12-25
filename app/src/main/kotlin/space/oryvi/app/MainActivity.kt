@@ -1,5 +1,6 @@
 package space.oryvi.app
 
+import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.WindowManager
@@ -21,6 +22,8 @@ class MainActivity : FragmentActivity() {
     private val model: OryviModel by viewModels()
     private var unlocked by mutableStateOf(false)
     private var leftAt = 0L
+    /** What a widget opened the app for. It waits behind the lock like everything else. */
+    private var asked by mutableStateOf<LogAsk?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,7 +31,14 @@ class MainActivity : FragmentActivity() {
         // Test builds leave it off, so problems can be shown in a picture.
         if (!BuildConfig.DEBUG) window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         enableEdgeToEdge()
-        setContent { OryviApp(model, unlocked, ::unlock, ::canLock) }
+        // Coming back to a screen Android rebuilt isn't a new tap on the widget.
+        if (savedInstanceState == null) asked = LogAsk.of(intent)
+        setContent { OryviApp(model, unlocked, ::unlock, ::canLock, asked) { asked = null } }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        LogAsk.of(intent)?.let { asked = it }
     }
 
     override fun onStart() {

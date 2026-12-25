@@ -1,1 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?><resources><color name="window">#1B1230</color></resources>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="window">#1B1230</color>
+    <style name="WidgetDay"><item name="android:visibility">gone</item></style>
+    <style name="WidgetNight"><item name="android:visibility">visible</item></style>
+</resources>
+
